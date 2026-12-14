@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luke Timmins | Project Timeline & Portfolio</title>
+  <title>Luke Timmins | Project Portfolio &amp; Timeline</title>
   <style>
     :root {
-      --bg-dark: #070b14;
-      --glass-bg: rgba(15, 23, 42, 0.55);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-highlight: rgba(255, 255, 255, 0.08);
-      --accent-cyan: #38bdf8;
-      --accent-indigo: #818cf8;
-      --accent-emerald: #34d399;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-page: #0d1117;
+      --bg-card: #161b22;
+      --bg-elevated: #21262d;
+      --border-color: #30363d;
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --text-primary: #f0f6fc;
+      --text-secondary: #8b949e;
     }
 
     * {
@@ -24,643 +23,575 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
+      min-height: 100vh;
     }
 
-    /* Ambient Liquid Glass Background Orbs */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      background: radial-gradient(circle at 15% 15%, #0f172a 0%, #050811 100%);
+    /* Top Navigation Bar */
+    nav {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
 
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.45;
-      animation: float 14s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 420px;
-      height: 420px;
-      background: #0284c7;
-      top: -80px;
-      left: -100px;
-    }
-
-    .orb-2 {
-      width: 380px;
-      height: 380px;
-      background: #4f46e5;
-      bottom: 5%;
-      right: -80px;
-      animation-delay: -5s;
-    }
-
-    .orb-3 {
-      width: 300px;
-      height: 300px;
-      background: #0d9488;
-      top: 45%;
-      left: 35%;
-      opacity: 0.25;
-      animation-delay: -9s;
-    }
-
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 45px) scale(1.08); }
-    }
-
-    /* Header Section */
-    header {
-      max-width: 920px;
+    .nav-inner {
+      max-width: 900px;
       margin: 0 auto;
-      padding: 64px 24px 36px;
-      text-align: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .badge {
-      display: inline-flex;
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(14px);
-      font-size: 13px;
-      color: var(--accent-cyan);
-      margin-bottom: 18px;
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
+    .status-dot {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--accent-emerald);
-      box-shadow: 0 0 10px var(--accent-emerald);
+      background-color: var(--accent-green);
+      display: inline-block;
     }
 
-    header h1 {
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Home Section */
+    .home-section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 48px;
+    }
+
+    .home-section h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .home-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .featured-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    header p {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto 24px;
-      font-size: 1.05rem;
+    .featured-header h2 {
+      font-size: 1.25rem;
+      color: var(--accent-blue);
     }
 
-    .filter-hint {
-      font-size: 0.85rem;
-      color: #64748b;
+    .cost-pill {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--accent-green);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
     }
 
-    /* Timeline Container */
-    .timeline-container {
+    .story-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .story-list li {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .story-step-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .story-step-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Timeline Section */
+    .section-heading {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+    }
+
+    .timeline {
       position: relative;
-      max-width: 920px;
-      margin: 20px auto 90px;
-      padding: 0 24px;
-    }
-
-    /* Vertical Glowing Spine */
-    .timeline-container::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      transform: translateX(-50%);
-      background: linear-gradient(
-        180deg,
-        rgba(56, 189, 248, 0.9) 0%,
-        rgba(129, 140, 248, 0.6) 50%,
-        rgba(56, 189, 248, 0.1) 100%
-      );
+      padding-left: 28px;
+      border-left: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
     .timeline-item {
       position: relative;
-      width: 50%;
-      padding: 16px 40px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px;
       cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .timeline-item:nth-child(odd) {
-      left: 0;
-      text-align: right;
+    .timeline-item:hover {
+      border-color: var(--accent-blue);
+      background-color: #1c2128;
     }
 
-    .timeline-item:nth-child(even) {
-      left: 50%;
-      text-align: left;
-    }
-
-    /* Timeline Node Dot */
-    .timeline-node {
+    .timeline-dot {
       position: absolute;
-      top: 34px;
-      width: 18px;
-      height: 18px;
+      left: -35px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      background: #0f172a;
-      border: 3px solid var(--accent-cyan);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
-      z-index: 2;
-      transition: transform 0.25s ease, background 0.25s ease;
+      background-color: var(--accent-blue);
+      border: 2px solid var(--bg-page);
     }
 
-    .timeline-item:nth-child(odd) .timeline-node {
-      right: -9px;
-    }
-
-    .timeline-item:nth-child(even) .timeline-node {
-      left: -9px;
-    }
-
-    .timeline-item:hover .timeline-node {
-      transform: scale(1.3);
-      background: var(--accent-cyan);
-    }
-
-    /* Liquid Glass Project Card */
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--glass-highlight);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
-      text-align: left;
-    }
-
-    .timeline-item:hover .glass-card {
-      transform: translateY(-5px);
-      border-color: rgba(56, 189, 248, 0.5);
-      box-shadow: 0 20px 45px rgba(2, 132, 199, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-
-    .card-top {
+    .item-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .card-date {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-cyan);
+    .item-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-blue);
     }
 
-    .featured-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+    .item-badge {
+      font-size: 0.75rem;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
     }
 
-    .glass-card h2 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #ffffff;
+    .timeline-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--text-primary);
     }
 
-    .glass-card p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
+    .timeline-item p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .tag {
       font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #cbd5e1;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 3px 8px;
+      border-radius: 4px;
     }
 
-    .click-prompt {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.84rem;
+    .view-updates-link {
+      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--accent-cyan);
+      color: var(--accent-blue);
     }
 
-    /* Update Drawer / Modal */
+    /* Solid Modal for Project Updates */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 7, 18, 0.78);
-      backdrop-filter: blur(10px);
-      display: flex;
+      background-color: rgba(1, 4, 9, 0.8);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
       z-index: 100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
     }
 
-    .modal-backdrop.active {
-      opacity: 1;
-      pointer-events: auto;
+    .modal-backdrop.open {
+      display: flex;
     }
 
-    .modal-panel {
+    .modal-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
       width: 100%;
-      max-width: 640px;
-      max-height: 86vh;
+      max-width: 600px;
+      max-height: 85vh;
       overflow-y: auto;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      transform: translateY(18px) scale(0.97);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 28px;
       position: relative;
     }
 
-    .modal-backdrop.active .modal-panel {
-      transform: translateY(0) scale(1);
-    }
-
-    .close-btn {
+    .modal-close {
       position: absolute;
-      top: 20px;
-      right: 20px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.06);
-      color: #f8fafc;
-      font-size: 1.2rem;
+      top: 18px;
+      right: 18px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      font-size: 1.1rem;
       cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s;
     }
 
-    .close-btn:hover {
-      background: rgba(239, 68, 68, 0.25);
-      border-color: rgba(239, 68, 68, 0.5);
+    .modal-close:hover {
+      border-color: #f85149;
+      color: #f85149;
     }
 
     .modal-date {
       font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-
-    .modal-title {
-      font-size: 1.7rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-      padding-right: 36px;
-    }
-
-    .modal-desc {
-      color: #cbd5e1;
-      margin-bottom: 22px;
-      font-size: 0.98rem;
-    }
-
-    .updates-heading {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 8px;
-    }
-
-    .update-log {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .update-entry {
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 3px solid var(--accent-cyan);
-      border-radius: 0 12px 12px 0;
-      padding: 12px 16px;
-    }
-
-    .update-entry-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: #7dd3fc;
       font-weight: 600;
+      color: var(--accent-blue);
       margin-bottom: 4px;
     }
 
-    .update-entry p {
-      font-size: 0.9rem;
-      color: #e2e8f0;
+    .modal-title {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      padding-right: 36px;
     }
 
-    .modal-actions {
+    .modal-summary {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .updates-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .updates-list {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #0284c7, #2563eb);
+    .update-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-green);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .update-card-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      margin-bottom: 4px;
+    }
+
+    .update-card p {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .btn-link {
+      display: inline-block;
+      background-color: #238636;
       color: #ffffff;
       text-decoration: none;
+      font-size: 0.88rem;
       font-weight: 600;
-      font-size: 0.9rem;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      transition: transform 0.2s, box-shadow 0.2s;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(240, 246, 252, 0.1);
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
-    }
-
-    /* Mobile Responsive Timeline */
-    @media (max-width: 768px) {
-      .timeline-container::before {
-        left: 24px;
-      }
-
-      .timeline-item {
-        width: 100%;
-        left: 0 !important;
-        padding-left: 54px;
-        padding-right: 0;
-        text-align: left !important;
-      }
-
-      .timeline-node {
-        left: 15px !important;
-        right: auto !important;
-      }
+    .btn-link:hover {
+      background-color: #2ea043;
     }
   </style>
 </head>
 <body>
-  <div class="ambient-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
 
-  <header>
-    <div class="badge">
-      <span class="pulse-dot"></span>
-      <span>1lukedev • Build Log &amp; Portfolio</span>
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="status-dot"></span>
+        <span>1lukedev • Portfolio</span>
+      </div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#timeline-section">Project Timeline</a>
+      </div>
     </div>
-    <h1>Project Timeline</h1>
-    <p>A chronological archive of web builds, mixed-reality experiments, live multiplayer tools, and creative tech projects.</p>
-    <div class="filter-hint">Click any project card below to inspect its update log &amp; technical milestones</div>
-  </header>
+  </nav>
 
-  <main class="timeline-container" id="timeline"></main>
+  <main class="container">
+    <!-- HOME SECTION -->
+    <section id="home" class="home-section">
+      <h1>Welcome to My Project Portfolio</h1>
+      <p class="home-subtitle">Here is how my first major web project started and evolved over time.</p>
 
-  <!-- Update Log Modal -->
+      <div class="featured-box">
+        <div class="featured-header">
+          <h2>First Project: rickrolling.co.uk</h2>
+          <span class="cost-pill">Domain Cost: £78.99 / 1 Year</span>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.93rem;">
+          My flagship custom domain project hosted on GitHub Pages with HTTPS. Here is the story so far:
+        </p>
+
+        <ul class="story-list">
+          <li>
+            <span class="story-step-title">1. Bought the Domain (3 Months Ago — September 2026)</span>
+            <span class="story-step-desc">Purchased <strong>rickrolling.co.uk</strong> for <strong>£78.99 for a full year</strong> and connected the DNS records to GitHub Pages.</span>
+          </li>
+          <li>
+            <span class="story-step-title">2. Rickrolled Lots of People (1 Month Later — October 2026)</span>
+            <span class="story-step-desc">Launched the live interactive layout and used the custom domain to successfully rickroll loads of people.</span>
+          </li>
+          <li>
+            <span class="story-step-title">3. Major Improvements (2 Days Ago — December 2026)</span>
+            <span class="story-step-desc">Updated the site structure, refined the pages, and added this dedicated project portfolio timeline.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TIMELINE SECTION -->
+    <section id="timeline-section">
+      <h2 class="section-heading">Project Timeline &amp; Updates</h2>
+      <p class="section-sub">Click on any project below to view its full update history and changelog.</p>
+
+      <div class="timeline" id="timeline"></div>
+    </section>
+  </main>
+
+  <!-- MODAL FOR UPDATES -->
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-panel">
-      <button class="close-btn" id="close-modal" aria-label="Close modal">&times;</button>
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
       <div class="modal-date" id="modal-date"></div>
-      <h2 class="modal-title" id="modal-title"></h2>
-      <p class="modal-desc" id="modal-desc"></p>
-      <div class="updates-heading">Project Updates &amp; Changelog</div>
-      <div class="update-log" id="modal-updates"></div>
-      <div class="modal-actions" id="modal-actions"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-summary" id="modal-summary"></p>
+      <div class="updates-title">Project Updates</div>
+      <div class="updates-list" id="modal-updates"></div>
+      <div id="modal-actions"></div>
     </div>
   </div>
 
   <script>
     const projects = [
       {
-        id: 'rickrolling',
-        date: 'October 2026 • Flagship Web Build',
-        featured: true,
-        title: 'rickrolling.co.uk — Interactive Multi-Page Hub',
-        summary: 'Custom UK domain engineered with Fasthosts DNS, GitHub Pages HTTPS deployment, and a responsive multi-page interactive layout.',
-        tags: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages', 'Fasthosts DNS'],
+        date: '3 Months Ago → 2 Days Ago',
+        badge: 'First Project',
+        title: 'rickrolling.co.uk',
+        summary: 'Bought 3 months ago for £78.99 for a year, used a month later to rickroll lots of people, and upgraded 2 days ago.',
+        tags: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'Custom Domain'],
         liveUrl: 'https://rickrolling.co.uk',
-        repoUrl: 'https://github.com/1lukedev/Rickroll',
         updates: [
           {
-            version: 'v1.3 — Portfolio Subdirectory',
-            date: 'December 2026',
-            notes: 'Added the /Portfolio interactive timeline route directly inside the main repository for unified project tracking.'
+            version: 'Latest Improvement',
+            when: '2 Days Ago (December 2026)',
+            text: 'Improved the website layout, cleaned up the code, and added the /Portfolio route to track all projects.'
           },
           {
-            version: 'v1.2 — Multi-Page Interactive Layout',
-            date: 'October 2026',
-            notes: 'Built custom interactive prank triggers, audio playback handling, and responsive mobile-first layouts.'
+            version: 'Mass Rickroll Launch',
+            when: '1 Month After Purchase (October 2026)',
+            text: 'Rolled out the multi-page interactive site and successfully rickrolled lots of people with the live link.'
           },
           {
-            version: 'v1.0 — Custom Domain & SSL Setup',
-            date: 'October 2026',
-            notes: 'Configured A-records and CNAME routing via Fasthosts DNS to point rickrolling.co.uk securely to GitHub Pages with enforced HTTPS.'
+            version: 'Domain Purchase & Setup',
+            when: '3 Months Ago (September 2026)',
+            text: 'Bought rickrolling.co.uk for £78.99 for 1 year and configured DNS + HTTPS on GitHub Pages.'
           }
         ]
       },
       {
-        id: 'godot-mr',
-        date: 'December 2026 • XR & Game Dev',
-        featured: false,
+        date: 'December 2026',
+        badge: 'Mixed Reality',
         title: 'Quest 3S OpenXR Passthrough Playground',
-        summary: 'Standalone mixed-reality physics sandbox built in Godot 4 featuring real-time room passthrough and interactive rigid-body physics.',
-        tags: ['Godot 4', 'OpenXR', 'Meta Quest 3S', 'GDScript'],
+        summary: 'Standalone mixed-reality physics sandbox built in Godot 4 for the Meta Quest 3S.',
+        tags: ['Godot 4', 'OpenXR', 'Meta Quest 3S'],
         updates: [
           {
-            version: 'v0.4 — Passthrough & Physics Stability',
-            date: 'December 2026',
-            notes: 'Resolved environment blend modes so real-world passthrough renders cleanly behind dynamic 3D physics objects on Quest 3S.'
+            version: 'v0.4 — Passthrough Working',
+            when: 'December 2026',
+            text: 'Got real-world camera passthrough rendering cleanly behind interactive 3D rigid bodies.'
           },
           {
-            version: 'v0.1 — Initial APK Deployment',
-            date: 'December 2026',
-            notes: 'Configured Android export templates, OpenXR action maps, and ADB sideloading pipeline.'
+            version: 'v0.1 — First Quest Build',
+            when: 'December 2026',
+            text: 'Exported initial APK and sideloaded onto Quest 3S via ADB.'
           }
         ]
       },
       {
-        id: 'imedia-quiz',
-        date: 'October 2026 • Full-Stack Web App',
-        featured: false,
-        title: 'OCR Creative iMedia (R093) Live Multiplayer Quiz',
-        summary: 'Single-file real-time Kahoot-style revision platform powered by Firebase Firestore for instant classroom multiplayer lobbies.',
-        tags: ['Firebase Firestore', 'Vanilla JS', 'Glassmorphism', 'Single-File App'],
+        date: 'October 2026',
+        badge: 'Web App',
+        title: 'OCR Creative iMedia Live Multiplayer Quiz',
+        summary: 'Real-time Kahoot-style revision quiz powered by Firebase Firestore in a single HTML file.',
+        tags: ['Firebase Firestore', 'JavaScript', 'HTML/CSS'],
         updates: [
           {
-            version: 'v1.1 — Live Leaderboard & Host Controls',
-            date: 'October 2026',
-            notes: 'Added real-time score syncing, question timers, and instant state transitions across all connected player clients.'
+            version: 'v1.1 — Live Scoreboard',
+            when: 'October 2026',
+            text: 'Added instant score syncing, timers, and host controls for multiplayer sessions.'
           },
           {
-            version: 'v1.0 — Firestore Room Sync',
-            date: 'October 2026',
-            notes: 'Engineered zero-build single-file architecture using Firebase SDK modules for instant deployment.'
-          }
-        ]
-      },
-      {
-        id: 'carlton-fish-bar',
-        date: 'February 2026 • Client Web & Loyalty System',
-        featured: false,
-        title: 'The Carlton Fish Bar — Website & Digital Loyalty',
-        summary: 'Local business website and counter-scanned digital loyalty card system built for a real-world fish & chip shop.',
-        tags: ['Wix Velo', 'Digital Loyalty', 'UX Design', 'QR Integration'],
-        updates: [
-          {
-            version: 'v1.2 — Counter QR Stamp Flow',
-            date: 'February 2026',
-            notes: 'Streamlined mobile customer stamp collection with quick counter verification.'
-          },
-          {
-            version: 'v1.0 — Menu & Storefront Launch',
-            date: 'February 2026',
-            notes: 'Designed responsive menu layouts, opening hours, and local SEO structure.'
-          }
-        ]
-      },
-      {
-        id: 'helpr',
-        date: 'August 2025 • SaaS & Community Tool',
-        featured: false,
-        title: 'Help.R — Support Ticket Dashboard',
-        summary: 'Multi-tier support ticket web app featuring Owner, Server Owner, and Admin panels wrapped in a liquid-glass landing page.',
-        tags: ['Firebase', 'HTML/CSS/JS', 'Role-Based Auth', 'Liquid Glass UI'],
-        updates: [
-          {
-            version: 'v1.1 — Role-Based Admin Panels',
-            date: 'August 2025',
-            notes: 'Separated permissions for Server Owners and Admins to manage live support queues cleanly.'
-          },
-          {
-            version: 'v1.0 — Glassmorphism Landing & Ticket Core',
-            date: 'August 2025',
-            notes: 'Launched real-time ticket creation and status tracking backed by Firebase.'
+            version: 'v1.0 — Initial Release',
+            when: 'October 2026',
+            text: 'Built real-time room joining and question syncing with Firestore.'
           }
         ]
       }
     ];
 
     const timelineEl = document.getElementById('timeline');
-    const backdropEl = document.getElementById('modal-backdrop');
-    const closeBtn = document.getElementById('close-modal');
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalClose = document.getElementById('modal-close');
 
-    // Render Timeline Cards
-    projects.forEach((proj) => {
-      const item = document.createElement('article');
-      item.className = 'timeline-item';
-      item.innerHTML = `
-        <div class="timeline-node"></div>
-        <div class="glass-card">
-          <div class="card-top">
-            <span class="card-date">${proj.date}</span>
-            ${proj.featured ? '<span class="featured-tag">★ Starting Project</span>' : ''}
-          </div>
-          <h2>${proj.title}</h2>
-          <p>${proj.summary}</p>
-          <div class="tags">
-            ${proj.tags.map(t => `<span class="tag">${t}</span>`).join('')}
-          </div>
-          <span class="click-prompt">View updates (${proj.updates.length}) &rarr;</span>
+    projects.forEach((project) => {
+      const card = document.createElement('div');
+      card.className = 'timeline-item';
+      card.innerHTML = `
+        <span class="timeline-dot"></span>
+        <div class="item-meta">
+          <span class="item-date">${project.date}</span>
+          <span class="item-badge">${project.badge}</span>
         </div>
+        <h3>${project.title}</h3>
+        <p>${project.summary}</p>
+        <div class="tags">
+          ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+        </div>
+        <span class="view-updates-link">Click to view ${project.updates.length} updates &rarr;</span>
       `;
-      item.addEventListener('click', () => openProjectModal(proj));
-      timelineEl.appendChild(item);
+      card.addEventListener('click', () => openModal(project));
+      timelineEl.appendChild(card);
     });
 
-    function openProjectModal(proj) {
-      document.getElementById('modal-date').textContent = proj.date;
-      document.getElementById('modal-title').textContent = proj.title;
-      document.getElementById('modal-desc').textContent = proj.summary;
+    function openModal(project) {
+      document.getElementById('modal-date').textContent = project.date;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-summary').textContent = project.summary;
 
-      const updatesContainer = document.getElementById('modal-updates');
-      updatesContainer.innerHTML = proj.updates.map(u => `
-        <div class="update-entry">
-          <div class="update-entry-header">
+      const updatesList = document.getElementById('modal-updates');
+      updatesList.innerHTML = project.updates.map(u => `
+        <div class="update-card">
+          <div class="update-card-top">
             <span>${u.version}</span>
-            <span>${u.date}</span>
+            <span>${u.when}</span>
           </div>
-          <p>${u.notes}</p>
+          <p>${u.text}</p>
         </div>
       `).join('');
 
-      const actionsContainer = document.getElementById('modal-actions');
-      actionsContainer.innerHTML = '';
-      if (proj.liveUrl) {
-        actionsContainer.innerHTML += `<a href="${proj.liveUrl}" target="_blank" rel="noopener" class="btn-primary">Visit Live Site &nearr;</a>`;
-      }
-      if (proj.repoUrl) {
-        actionsContainer.innerHTML += `<a href="${proj.repoUrl}" target="_blank" rel="noopener" class="btn-primary" style="background: rgba(255,255,255,0.08);">GitHub Repo &nearr;</a>`;
-      }
+      const actionsEl = document.getElementById('modal-actions');
+      actionsEl.innerHTML = project.liveUrl
+        ? `<a href="${project.liveUrl}" target="_blank" rel="noopener" class="btn-link">Visit Live Site &nearr;</a>`
+        : '';
 
-      backdropEl.classList.add('active');
+      modalBackdrop.classList.add('open');
     }
 
     function closeModal() {
-      backdropEl.classList.remove('active');
+      modalBackdrop.classList.remove('open');
     }
 
-    closeBtn.addEventListener('click', closeModal);
-    backdropEl.addEventListener('click', (e) => {
-      if (e.target === backdropEl) closeModal();
+    modalClose.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
     });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeModal();
