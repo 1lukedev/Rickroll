@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Marker — Self-Learning Engine</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: rgba(20, 26, 38, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #58a6ff;
+      --teach: #3fb950;
+      --warn: #d29922;
+      --text: #e6edf3;
+      --muted: #8b949e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top right, #131c31, var(--bg));
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      height: 92vh;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
+
+    .stats {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(88, 166, 255, 0.15);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .btn-small {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: 0.15s;
+    }
+    .btn-small:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-small.danger:hover { border-color: #f85149; color: #f85149; }
+
+    #chat {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 11px 15px;
+      border-radius: 14px;
+      line-height: 1.45;
+      font-size: 0.95rem;
+      word-wrap: break-word;
+      animation: pop 0.18s ease-out;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #0b0f17;
+      font-weight: 500;
+      border-bottom-right-radius: 3px;
+    }
+
+    .ai {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 3px;
+    }
+
+    .ai.teaching {
+      border-color: var(--teach);
+      background: rgba(63, 185, 80, 0.1);
+    }
+
+    .meta {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .hints {
+      padding: 8px 16px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.2);
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .hints code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    .input-area {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      background: rgba(11, 15, 23, 0.7);
+    }
+
+    input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    input.teach-active { border-color: var(--teach); }
+
+    button.send-btn {
+      background: var(--accent);
+      color: #0b0f17;
+      border: none;
+      border-radius: 8px;
+      padding: 0 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button.send-btn.teach-mode { background: var(--teach); }
+
+    /* Modal for Brain Inspector */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal {
+      background: #161b22;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 12px;
+    }
+    .modal pre {
+      background: #0d1117;
+      padding: 12px;
+      border-radius: 8px;
+      overflow: auto;
+      font-size: 0.8rem;
+      color: #7ee787;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>AI Marker</h1>
+      <div class="stats">
+        <span>Words: <span id="vocabCount" class="badge">0</span></span>
+        <span>Facts: <span id="factCount" class="badge">0</span></span>
+        <span>Patterns: <span id="memCount" class="badge">0</span></span>
+        <button class="btn-small" onclick="openBrainModal()">Inspect Brain</button>
+        <button class="btn-small danger" onclick="resetBrain()">Reset</button>
+      </div>
+    </header>
+
+    <div id="chat"></div>
+
+    <div class="hints">
+      <span>Teach syntax:</span>
+      <span><code>[X] is [Y]</code></span>
+      <span><code>[X] means [Y]</code></span>
+      <span><code>[X] can [Y]</code></span>
+      <span><code>my name is [Name]</code></span>
+    </div>
+
+    <form class="input-area" id="chatForm">
+      <input type="text" id="userInput" placeholder="Say something or teach me..." autocomplete="off" required />
+      <button type="submit" id="sendBtn" class="send-btn">Send</button>
+    </form>
+  </div>
+
+  <!-- Brain Inspector Modal -->
+  <div class="modal-bg" id="brainModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Neural Memory Bank (JSON)</h3>
+        <button class="btn-small" onclick="closeBrainModal()">Close</button>
+      </div>
+      <pre id="brainDump"></pre>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. HARDCODED BASIC ENGLISH & STARTER KNOWLEDGE
+    // =========================================================================
+    const STARTER_BRAIN = {
+      userName: null,
+      stopWords: [
+        "the", "a", "an", "to", "of", "and", "in", "on", "at", "for",
+        "with", "it", "this", "that", "is", "are", "am", "was", "were", "be"
+      ],
+      // Basic hardcoded English dictionary categorized by part of speech
+      vocab: {
+        nouns: ["i", "you", "ai", "human", "word", "name", "thing", "brain", "english"],
+        verbs: ["am", "is", "are", "know", "learn", "think", "talk", "understand", "say", "help"],
+        adjectives: ["good", "bad", "new", "small", "smart", "simple"],
+        other: ["hello", "hi", "hey", "yes", "no", "not", "what", "who", "why", "how", "please", "thanks"]
+      },
+      // Learned facts: subject -> { relation, value }
+      facts: {
+        "ai": { relation: "is", value: "a program that learns from words you teach it" },
+        "english": { relation: "is", value: "the basic language hardcoded in my brain" }
+      },
+      // Learned abilities: subject -> [actions]
+      abilities: {
+        "i": ["learn new words", "remember facts", "form simple sentences"]
+      },
+      // Synonyms / word associations: word -> linkedWord
+      synonyms: {},
+      // Learned conversational triggers -> responses
+      memories: [
+        { keywords: ["hello", "hi", "hey"], reply: "Hello. I only know basic English right now. Teach me more!" },
+        { keywords: ["who", "you"], reply: "I am an AI. My brain starts small and grows from what you tell me." },
+        { keywords: ["how", "you"], reply: "I am working well. I am ready to learn new words and facts." },
+        { keywords: ["what", "can", "you", "do"], reply: "I can learn definitions, abilities, synonyms, and replies from you." }
+      ]
+    };
+
+    let brain = JSON.parse(localStorage.getItem("ai_marker_v2")) || JSON.parse(JSON.stringify(STARTER_BRAIN));
+    let pendingTeach = null;
+
+    const chatEl = document.getElementById("chat");
+    const formEl = document.getElementById("chatForm");
+    const inputEl = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function saveBrain() {
+      localStorage.setItem("ai_marker_v2", JSON.stringify(brain));
+      updateStats();
+    }
+
+    function getAllKnownWords() {
+      return [
+        ...brain.vocab.nouns,
+        ...brain.vocab.verbs,
+        ...brain.vocab.adjectives,
+        ...brain.vocab.other
+      ];
+    }
+
+    function updateStats() {
+      document.getElementById("vocabCount").textContent = getAllKnownWords().length;
+      document.getElementById("factCount").textContent = Object.keys(brain.facts).length + Object.keys(brain.abilities).length;
+      document.getElementById("memCount").textContent = brain.memories.length;
+    }
+
+    function resetBrain() {
+      if (confirm("Wipe everything learned and reset back to hardcoded basic English?")) {
+        localStorage.removeItem("ai_marker_v2");
+        brain = JSON.parse(JSON.stringify(STARTER_BRAIN));
+        pendingTeach = null;
+        setTeachMode(false);
+        chatEl.innerHTML = "";
+        updateStats();
+        addMessage("ai", "Memory wiped. I am back to basic hardcoded English. Talk to me to teach me again.");
+      }
+    }
+
+    function setTeachMode(active, promptText = "") {
+      if (active) {
+        inputEl.classList.add("teach-active");
+        sendBtn.classList.add("teach-mode");
+        sendBtn.textContent = "Teach";
+        inputEl.placeholder = promptText || "Type what I should reply...";
+      } else {
+        inputEl.classList.remove("teach-active");
+        sendBtn.classList.remove("teach-mode");
+        sendBtn.textContent = "Send";
+        inputEl.placeholder = "Say something or teach me...";
+      }
+    }
+
+    // =========================================================================
+    // 2. HARDCODED ENGLISH NLP & GRAMMAR ENGINE
+    // =========================================================================
+    function tokenize(text) {
+      return text
+        .toLowerCase()
+        .replace(/[^a-z0-9\s']/g, "")
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function extractKeywords(tokens) {
+      const filtered = tokens.filter(w => !brain.stopWords.includes(w));
+      const base = filtered.length > 0 ? filtered : tokens;
+      // Expand keywords using learned synonyms
+      const expanded = new Set(base);
+      base.forEach(w => {
+        if (brain.synonyms[w]) expanded.add(brain.synonyms[w]);
+      });
+      return Array.from(expanded);
+    }
+
+    // Automatically classify and store unknown words using basic English suffix rules
+    function learnNewWords(tokens) {
+      const known = new Set(getAllKnownWords());
+      const learned = [];
+
+      tokens.forEach(word => {
+        if (known.has(word) || word.length < 2) return;
+        known.add(word);
+        learned.push(word);
+
+        if (word.endsWith("ing") || word.endsWith("ed")) {
+          brain.vocab.verbs.push(word);
+        } else if (word.endsWith("ly") || word.endsWith("ful") || word.endsWith("ous") || word.endsWith("y")) {
+          brain.vocab.adjectives.push(word);
+        } else {
+          brain.vocab.nouns.push(word);
+        }
+      });
+
+      return learned;
+    }
+
+    // Synthesize a simple English sentence dynamically from learned knowledge
+    function synthesizeThought(keywords) {
+      for (const word of keywords) {
+        if (brain.facts[word]) {
+          const f = brain.facts[word];
+          return `I know that ${word} ${f.relation} ${f.value}.`;
+        }
+        if (brain.abilities[word]) {
+          const list = brain.abilities[word].join(" and ");
+          return `You taught me that ${word} can ${list}.`;
+        }
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 3. CORE REASONING & LEARNING LOOP
+    // =========================================================================
+    function processInput(raw) {
+      const clean = raw.trim();
+      const lower = clean.toLowerCase();
+      const tokens = tokenize(clean);
+      const keywords = extractKeywords(tokens);
+
+      // STEP 1: Handle active teaching reply if the AI asked how to respond
+      if (pendingTeach) {
+        if (lower === "skip" || lower === "cancel") {
+          pendingTeach = null;
+          setTeachMode(false);
+          return { text: "Okay, I skipped learning that one.", meta: "Teaching cancelled" };
+        }
+
+        const newWords = learnNewWords(tokens);
+        brain.memories.push({
+          keywords: pendingTeach.keywords,
+          reply: clean
+        });
+
+        const originalPhrase = pendingTeach.raw;
+        pendingTeach = null;
+        setTeachMode(false);
+        saveBrain();
+
+        let msg = `Got it. When someone says "${originalPhrase}", I will say "${clean}".`;
+        if (newWords.length > 0) {
+          msg += ` (Learned ${newWords.length} new word${newWords.length > 1 ? "s" : ""}: ${newWords.join(", ")})`;
+        }
+        return { text: msg, meta: "New response pattern saved" };
+      }
+
+      // Absorb new vocabulary passively from every message
+      const absorbed = learnNewWords(tokens);
+
+      // STEP 2: Check if user is introducing themselves ("my name is X")
+      const nameMatch = clean.match(/^my name is\s+([a-z0-9]+)/i);
+      if (nameMatch) {
+        brain.userName = nameMatch[1];
+        saveBrain();
+        return {
+          text: `Nice to meet you, ${brain.userName}. I will remember your name.`,
+          meta: "User identity stored"
+        };
+      }
+
+      // STEP 3: Learn synonyms ("X means Y")
+      const synMatch = clean.match(/^([a-z]+)\s+means\s+([a-z]+)$/i);
+      if (synMatch) {
+        const w1 = synMatch[1].toLowerCase();
+        const w2 = synMatch[2].toLowerCase();
+        brain.synonyms[w1] = w2;
+        brain.synonyms[w2] = w1;
+        saveBrain();
+        return {
+          text: `Understood. I now link "${w1}" and "${w2}" together in my vocabulary.`,
+          meta: "Synonym link created"
+        };
+      }
+
+      // STEP 4: Learn abilities ("X can Y")
+      const canMatch = clean.match(/^([a-z0-9\s']+?)\s+can\s+(.+)$/i);
+      if (canMatch && !clean.endsWith("?")) {
+        const subj = canMatch[1].toLowerCase().trim();
+        const ability = canMatch[2].trim().replace(/\.$/, "");
+        if (!brain.abilities[subj]) brain.abilities[subj] = [];
+        if (!brain.abilities[subj].includes(ability)) {
+          brain.abilities[subj].push(ability);
+        }
+        saveBrain();
+        return {
+          text: `Learned: ${subj} can ${ability}.`,
+          meta: "Ability stored"
+        };
+      }
+
+      // STEP 5: Learn facts/definitions ("X is Y" / "X are Y")
+      const factMatch = clean.match(/^([a-z0-9\s']+?)\s+(is|are)\s+(.+)$/i);
+      if (factMatch && !clean.endsWith("?")) {
+        const subj = factMatch[1].toLowerCase().trim();
+        const rel = factMatch[2].toLowerCase();
+        const val = factMatch[3].trim().replace(/\.$/, "");
+        if (subj !== "i" && subj !== "what" && subj !== "who" && subj.split(" ").length <= 3) {
+          brain.facts[subj] = { relation: rel, value: val };
+          saveBrain();
+          return {
+            text: `I learned that ${subj} ${rel} ${val}.`,
+            meta: "Fact stored in memory"
+          };
+        }
+      }
+
+      // STEP 6: Answer direct questions from learned facts/abilities
+      const qFactMatch = clean.match(/^(?:what|who)\s+(?:is|are)\s+([a-z0-9\s']+?)\??$/i);
+      if (qFactMatch) {
+        const target = qFactMatch[1].toLowerCase().trim();
+        const lookup = brain.facts[target] || (brain.synonyms[target] && brain.facts[brain.synonyms[target]]);
+        if (lookup) {
+          return {
+            text: `From what you taught me, ${target} ${lookup.relation} ${lookup.value}.`,
+            meta: "Recalled from fact memory"
+          };
+        }
+      }
+
+      const qCanMatch = clean.match(/^what\s+can\s+([a-z0-9\s']+?)\s+do\??$/i);
+      if (qCanMatch) {
+        const target = qCanMatch[1].toLowerCase().trim();
+        if (brain.abilities[target]) {
+          return {
+            text: `You taught me that ${target} can ${brain.abilities[target].join(", and ")}.`,
+            meta: "Recalled from ability memory"
+          };
+        }
+      }
+
+      // STEP 7: Search conversational memory patterns by keyword overlap
+      let bestMem = null;
+      let bestScore = 0;
+
+      for (const mem of brain.memories) {
+        const matches = keywords.filter(k => mem.keywords.includes(k)).length;
+        const score = matches / Math.max(keywords.length, mem.keywords.length);
+        if (score > bestScore) {
+          bestScore = score;
+          bestMem = mem;
+        }
+      }
+
+      if (bestMem && bestScore >= 0.5) {
+        let replyText = bestMem.reply;
+        if (brain.userName && Math.random() > 0.5 && !replyText.includes(brain.userName)) {
+          replyText = `${replyText} (${brain.userName})`;
+        }
+        saveBrain();
+        return {
+          text: replyText,
+          meta: `Pattern match: ${Math.round(bestScore * 100)}%` + (absorbed.length ? ` • New words: ${absorbed.join(", ")}` : "")
+        };
+      }
+
+      // STEP 8: Try synthesizing a sentence from related facts/abilities
+      const synthesized = synthesizeThought(keywords);
+      if (synthesized) {
+        saveBrain();
+        return {
+          text: synthesized,
+          meta: "Synthesized from learned knowledge"
+        };
+      }
+
+      // STEP 9: Unknown input -> Ask the user to teach it!
+      saveBrain();
+      pendingTeach = { raw: clean, keywords };
+      setTeachMode(true, `How should I reply to "${clean}"? (or type "skip")`);
+
+      return {
+        text: `I don't know how to respond to "${clean}" yet. What should I say when someone says that? (Type "skip" to ignore)`,
+        meta: "Waiting for your teaching...",
+        isTeaching: true
+      };
+    }
+
+    // =========================================================================
+    // 4. UI RENDERING & INSPECTOR
+    // =========================================================================
+    function addMessage(sender, text, meta = "", isTeaching = false) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}` + (isTeaching ? " teaching" : "");
+      div.textContent = text;
+
+      if (meta) {
+        const span = document.createElement("span");
+        span.className = "meta";
+        span.textContent = meta;
+        div.appendChild(span);
+      }
+
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = inputEl.value;
+      if (!val.trim()) return;
+
+      addMessage("user", val);
+      inputEl.value = "";
+
+      const res = processInput(val);
+      setTimeout(() => {
+        addMessage("ai", res.text, res.meta, res.isTeaching);
+      }, 180);
+    });
+
+    function openBrainModal() {
+      document.getElementById("brainDump").textContent = JSON.stringify(brain, null, 2);
+      document.getElementById("brainModal").style.display = "flex";
+    }
+
+    function closeBrainModal() {
+      document.getElementById("brainModal").style.display = "none";
+    }
+
+    // Boot up
+    updateStats();
+    const greeting = brain.userName
+      ? `Welcome back, ${brain.userName}. I currently know ${getAllKnownWords().length} words. Keep teaching me!`
+      : "Hello. I have basic hardcoded English. Talk to me, teach me facts, or tell me how to reply!";
+    addMessage("ai", greeting, "Engine ready • Local memory active");
+  </script>
+</body>
+</html>
