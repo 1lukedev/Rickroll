@@ -1,357 +1,415 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iMedia Live Quiz</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
-        
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Montserrat', sans-serif;
-            background-color: #46178f;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            height: 100vh;
-            text-align: center;
-        }
-
-        .view {
-            display: none;
-            width: 90%;
-            max-width: 800px;
-            margin-top: 50px;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .active { display: flex; }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            background: white;
-            color: #333;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0px 4px 0px #ccc;
-            width: 100%;
-        }
-
-        .btn {
-            padding: 20px 40px;
-            font-size: 1.5rem;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            color: white;
-            background-color: #333;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            box-shadow: 0px 4px 0px rgba(0,0,0,0.2);
-            margin: 10px;
-            width: 100%;
-            max-width: 400px;
-        }
-
-        .btn:active { transform: translateY(4px); box-shadow: none; }
-
-        input {
-            padding: 20px;
-            font-size: 1.5rem;
-            border-radius: 5px;
-            border: none;
-            margin: 10px;
-            font-family: 'Montserrat', sans-serif;
-            width: 100%;
-            max-width: 360px;
-            text-align: center;
-        }
-
-        .answers-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            width: 100%;
-            margin-top: 20px;
-        }
-
-        .answer-btn {
-            padding: 40px 20px;
-            font-size: 1.5rem;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            box-shadow: 0px 4px 0px rgba(0,0,0,0.2);
-        }
-
-        .color-red { background-color: #e21b3c; }
-        .color-blue { background-color: #1368ce; }
-        .color-yellow { background-color: #d89e00; }
-        .color-green { background-color: #26890c; }
-
-        #player-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 20px;
-        }
-
-        .player-tag {
-            background: white;
-            color: black;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-size: 1.2rem;
-        }
-
-        #host-controls { margin-top: 30px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebXR Natural Disaster Survival</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    #desktop-overlay {
+      position: fixed; top: 12px; left: 12px; z-index: 999;
+      background: rgba(15, 23, 42, 0.85); color: #f8fafc;
+      padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px); pointer-events: none; max-width: 300px;
+    }
+    #desktop-overlay h2 { margin: 0 0 6px; font-size: 16px; color: #38bdf8; }
+    #desktop-overlay p { margin: 3px 0; font-size: 13px; color: #cbd5e1; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; background: #ef4444; font-weight: bold; font-size: 11px; }
+  </style>
 </head>
 <body>
 
-    <!-- HOME SCREEN -->
-    <div id="home-view" class="view active">
-        <h1>iMedia Revision Quiz</h1>
-        <button class="btn color-blue" onclick="showView('join-view')">Join Quiz</button>
-        <button class="btn color-green" onclick="createQuiz()">Create Quiz (Host)</button>
-    </div>
+  <div id="desktop-overlay">
+    <h2>🌪️ VR Disaster Survival</h2>
+    <p id="ui-status">Status: Waiting for round...</p>
+    <p id="ui-hp">Health: 100% | Wins: 0</p>
+    <p style="font-size:11px; opacity:0.75; margin-top:6px;">PC: WASD to move, Space to jump, Drag to look.<br>VR: Click the VR button bottom-right.</p>
+  </div>
 
-    <!-- JOIN SCREEN -->
-    <div id="join-view" class="view">
-        <h1>Join a Game</h1>
-        <input type="text" id="pin-input" placeholder="Game PIN (e.g. 1234)">
-        <input type="text" id="name-input" placeholder="Your Nickname">
-        <button class="btn color-blue" onclick="joinQuiz()">Enter Game</button>
-        <button class="btn" onclick="showView('home-view')">Back</button>
-    </div>
+  <a-scene id="scene" renderer="antialias: true; colorManagement: true;" fog="type: exponential; color: #87CEEB; density: 0.008">
+    <!-- Lighting & Sky -->
+    <a-sky id="sky" color="#60a5fa"></a-sky>
+    <a-light type="ambient" color="#ffffff" intensity="0.65"></a-light>
+    <a-light id="sun-light" type="directional" color="#fffbeb" intensity="0.9" position="20 40 20" cast-shadow="true"></a-light>
 
-    <!-- HOST LOBBY -->
-    <div id="host-lobby-view" class="view">
-        <h1>Game PIN: <span id="display-pin">...</span></h1>
-        <h2>Waiting for players...</h2>
-        <div id="player-list"></div>
-        <button class="btn color-green" onclick="startGame()" style="margin-top: 30px;">Start Game</button>
-    </div>
+    <!-- Ocean & Island -->
+    <a-plane position="0 -0.2 0" rotation="-90 0 0" width="300" height="300" color="#0284c7" material="roughness: 0.3; metalness: 0.2"></a-plane>
+    <a-cylinder id="island" position="0 0 0" radius="22" height="1" color="#22c55e"></a-cylinder>
+    <a-cylinder position="0 -0.1 0" radius="24" height="0.8" color="#fde047"></a-cylinder>
 
-    <!-- PLAYER WAITING LOBBY -->
-    <div id="player-lobby-view" class="view">
-        <h1 id="welcome-msg">You're in!</h1>
-        <h2>See your nickname on screen.</h2>
-        <p>Waiting for the host to start the game...</p>
-    </div>
+    <!-- Rising Flood Water -->
+    <a-cylinder id="flood-water" position="0 -2 0" radius="150" height="1" color="#0ea5e9" opacity="0.78" transparent="true"></a-cylinder>
 
-    <!-- GAME SCREEN -->
-    <div id="game-view" class="view">
-        <h1 id="question-text">Loading Question...</h1>
-        <div class="answers-grid" id="answers-box"></div>
-        <div id="host-controls" style="display: none;">
-            <button class="btn color-blue" onclick="nextQuestion()">Next Question >></button>
-        </div>
-    </div>
+    <!-- Tornado Funnel -->
+    <a-entity id="tornado" position="0 -50 0" visible="false">
+      <a-cone position="0 8 0" radius-bottom="1.2" radius-top="6.5" height="16" color="#475569" opacity="0.75" open-ended="true"></a-cone>
+      <a-cone position="0 8 0" radius-bottom="0.8" radius-top="5.0" height="16" color="#94a3b8" opacity="0.45" open-ended="true"></a-cone>
+    </a-entity>
 
-    <!-- LEADERBOARD SCREEN -->
-    <div id="leaderboard-view" class="view">
-        <h1>Final Scores</h1>
-        <div id="final-scores-list" style="background: white; color: black; width: 100%; border-radius: 10px; padding: 20px;"></div>
-        <button class="btn" onclick="location.reload()" style="margin-top: 20px;">Play Again</button>
-    </div>
+    <!-- Dynamic Containers -->
+    <a-entity id="building-container"></a-entity>
+    <a-entity id="hazard-container"></a-entity>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, updateDoc, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+    <!-- Player Rig (Works on Desktop + Meta Quest VR) -->
+    <a-entity id="player-rig" position="0 0.6 13">
+      <a-camera id="player-cam" position="0 1.6 0" wasd-controls="acceleration: 35" look-controls="pointerLockEnabled: false">
+        <!-- In-VR Floating Wrist/Visor HUD -->
+        <a-entity position="0 0.42 -1.1" scale="0.45 0.45 0.45">
+          <a-plane width="2.4" height="0.48" color="#0f172a" opacity="0.82"></a-plane>
+          <a-text id="vr-hud-title" value="PREPARING ROUND..." align="center" position="0 0.1 0.01" color="#38bdf8" width="3.8"></a-text>
+          <a-text id="vr-hud-stats" value="HP: 100 | SURVIVALS: 0" align="center" position="0 -0.12 0.01" color="#f8fafc" width="3.2"></a-text>
+        </a-entity>
+      </a-camera>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyBVmSUK1Ju_DFUPR-70CKYTpaQ-hRjpXJU",
-            authDomain: "imedia-revision-quiz.firebaseapp.com",
-            projectId: "imedia-revision-quiz",
-            storageBucket: "imedia-revision-quiz.firebasestorage.app",
-            messagingSenderId: "598215626263",
-            appId: "1:598215626263:web:bec1944860957e6ab3d652",
-            measurementId: "G-2X21TSZJ3X"
-        };
+      <!-- VR Controllers -->
+      <a-entity id="left-hand" oculus-touch-controls="hand: left" thumbstick-locomotion></a-entity>
+      <a-entity id="right-hand" oculus-touch-controls="hand: right" vr-jump-controller></a-entity>
+    </a-entity>
+  </a-scene>
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+  <script>
+    // --- VR THUMBSTICK MOVEMENT & JUMP ---
+    AFRAME.registerComponent('thumbstick-locomotion', {
+      init: function () {
+        this.axis = [0, 0];
+        this.el.addEventListener('thumbstickmoved', (evt) => {
+          this.axis = [evt.detail.x, evt.detail.y];
+        });
+      },
+      tick: function (time, delta) {
+        if (Math.abs(this.axis[0]) < 0.1 && Math.abs(this.axis[1]) < 0.1) return;
+        const rig = document.querySelector('#player-rig');
+        const cam = document.querySelector('#player-cam');
+        const speed = (delta / 1000) * 7.5;
+        const angle = cam.object3D.rotation.y;
+        const dx = (this.axis[0] * Math.cos(angle) + this.axis[1] * Math.sin(angle)) * speed;
+        const dz = (this.axis[1] * Math.cos(angle) - this.axis[0] * Math.sin(angle)) * speed;
+        rig.object3D.position.x += dx;
+        rig.object3D.position.z += dz;
+      }
+    });
 
-        const questions = [
-            { q: "Which organisation classifies films in the UK?", a: ["Ofcom", "PEGI", "BBFC", "ASA"], correct: 2 },
-            { q: "Which document maps out video product scenes?", a: ["Mood Board", "Mind Map", "Visualisation", "Storyboard"], correct: 3 },
-            { q: "Which is a lossy image format?", a: ["JPEG", "PNG", "TIFF", "BMP"], correct: 0 },
-            { q: "What protects original creative work?", a: ["Data Act", "Copyright Act", "Misuse Act", "FOI Act"], correct: 1 }
-        ];
+    AFRAME.registerComponent('vr-jump-controller', {
+      init: function () {
+        this.el.addEventListener('triggerdown', () => window.triggerJump && window.triggerJump());
+        this.el.addEventListener('abuttondown', () => window.triggerJump && window.triggerJump());
+      }
+    });
 
-        let isHost = false;
-        let gamePin = "";
-        let playerName = "";
-        let myScore = 0;
-        let currentQIndex = -1;
-        let gameListener = null;
+    // --- GAME ENGINE ---
+    const scene = document.querySelector('#scene');
+    const buildingContainer = document.querySelector('#building-container');
+    const hazardContainer = document.querySelector('#hazard-container');
+    const playerRig = document.querySelector('#player-rig');
+    const floodWater = document.querySelector('#flood-water');
+    const tornado = document.querySelector('#tornado');
+    const sky = document.querySelector('#sky');
 
-        const colors = ['color-red', 'color-blue', 'color-yellow', 'color-green'];
+    const vrTitle = document.querySelector('#vr-hud-title');
+    const vrStats = document.querySelector('#vr-hud-stats');
+    const uiStatus = document.querySelector('#ui-status');
+    const uiHp = document.querySelector('#ui-hp');
 
-        window.showView = function(viewId) {
-            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            document.getElementById(viewId).classList.add('active');
-        };
+    let blocks = [];
+    let meteors = [];
+    let health = 100;
+    let wins = 0;
+    let velocityY = 0;
+    let isGrounded = false;
+    let currentDisaster = null;
+    let gameState = 'INTERMISSION';
+    let timer = 8;
+    let tornadoAngle = 0;
 
-        window.createQuiz = async function() {
-            isHost = true;
-            gamePin = Math.floor(1000 + Math.random() * 9000).toString(); // 4 digit PIN
-            
-            await setDoc(doc(db, "live_games", gamePin), {
-                state: "lobby",
-                questionIndex: -1
-            });
+    const DISASTERS = [
+      { id: 'METEORS', name: '☄️ METEOR SHOWER', sky: '#451a03', fog: '#7c2d12', duration: 25 },
+      { id: 'FLOOD', name: '🌊 TSUNAMI FLASH FLOOD', sky: '#0c4a6e', fog: '#0369a1', duration: 25 },
+      { id: 'EARTHQUAKE', name: '🌋 MEGA EARTHQUAKE', sky: '#3f3f46', fog: '#52525b', duration: 22 },
+      { id: 'TORNADO', name: '🌪️ F5 TORNADO', sky: '#1e293b', fog: '#334155', duration: 25 },
+      { id: 'BLIZZARD', name: '⚡ LIGHTNING BLIZZARD', sky: '#cbd5e1', fog: '#e2e8f0', duration: 22 }
+    ];
 
-            document.getElementById("display-pin").innerText = gamePin;
-            showView("host-lobby-view");
+    // Jump handler (Desktop Spacebar + VR Trigger)
+    window.triggerJump = function () {
+      if (isGrounded) {
+        velocityY = 8.5;
+        isGrounded = false;
+      }
+    };
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') window.triggerJump();
+    });
 
-            // Listen for players joining
-            onSnapshot(collection(db, "live_games", gamePin, "players"), (snapshot) => {
-                const list = document.getElementById("player-list");
-                list.innerHTML = "";
-                snapshot.forEach(doc => {
-                    list.innerHTML += `<div class="player-tag">${doc.id}</div>`;
-                });
-            });
-        };
+    // Build Destructible 3-Story Tower with Stairs/Ramps
+    function buildTower() {
+      buildingContainer.innerHTML = '';
+      blocks = [];
 
-        window.joinQuiz = async function() {
-            const pin = document.getElementById("pin-input").value;
-            const name = document.getElementById("name-input").value;
-            
-            if(!pin || !name) return alert("Please enter both PIN and Name!");
+      const floorColors = ['#e2e8f0', '#cbd5e1', '#94a3b8'];
+      const pillarColors = ['#ef4444', '#3b82f6', '#f59e0b'];
 
-            const gameRef = doc(db, "live_games", pin);
-            const gameSnap = await getDoc(gameRef);
+      for (let floor = 0; floor < 3; floor++) {
+        const yBase = 0.5 + floor * 3.4;
 
-            if (gameSnap.exists() && gameSnap.data().state === "lobby") {
-                isHost = false;
-                gamePin = pin;
-                playerName = name;
+        // Floor Slab (walkable platform)
+        createBlock(0, yBase + 0.15, 0, 8, 0.3, 8, floorColors[floor], true);
 
-                // Add player to subcollection
-                await setDoc(doc(db, "live_games", gamePin, "players", playerName), { score: 0 });
-                
-                document.getElementById("welcome-msg").innerText = `Welcome, ${playerName}!`;
-                showView("player-lobby-view");
+        // 4 Corner Pillars
+        const offsets = [[-3.5, -3.5], [3.5, -3.5], [-3.5, 3.5], [3.5, 3.5]];
+        offsets.forEach(([px, pz]) => {
+          createBlock(px, yBase + 1.85, pz, 0.7, 3.1, 0.7, pillarColors[floor], false);
+        });
 
-                // Listen for host starting the game
-                listenToGameState();
-            } else {
-                alert("Game not found or already started, yaar!");
-            }
-        };
+        // Side Walls with Windows
+        createBlock(0, yBase + 1.85, -3.6, 5.5, 2.8, 0.3, '#f8fafc', false);
+        createBlock(-3.6, yBase + 1.85, 0, 0.3, 2.8, 5.5, '#f8fafc', false);
+        createBlock(3.6, yBase + 1.85, 0, 0.3, 2.8, 5.5, '#f8fafc', false);
 
-        window.startGame = async function() {
-            await updateDoc(doc(db, "live_games", gamePin), {
-                state: "playing",
-                questionIndex: 0
-            });
-            listenToGameState(); 
-        };
+        // Ramp to next floor (so players can climb easily in VR & PC!)
+        const ramp = document.createElement('a-box');
+        const rampSide = floor % 2 === 0 ? -2.2 : 2.2;
+        ramp.setAttribute('position', `${rampSide} ${yBase + 1.8} 1.2`);
+        ramp.setAttribute('rotation', `${floor % 2 === 0 ? -38 : 38} 0 0`);
+        ramp.setAttribute('width', '1.8');
+        ramp.setAttribute('height', '0.25');
+        ramp.setAttribute('depth', '5.2');
+        ramp.setAttribute('color', '#fbbf24');
+        buildingContainer.appendChild(ramp);
+        blocks.push({ el: ramp, x: rampSide, y: yBase + 1.8, z: 1.2, w: 1.8, h: 0.25, d: 5.2, isFloor: true, detached: false, vx: 0, vy: 0, vz: 0 });
+      }
 
-        function listenToGameState() {
-            if(gameListener) gameListener(); // Clear old listener
-            
-            gameListener = onSnapshot(doc(db, "live_games", gamePin), (snapshot) => {
-                const data = snapshot.data();
-                if(!data) return;
+      // Roof Cap
+      createBlock(0, 10.85, 0, 8.6, 0.4, 8.6, '#dc2626', true);
+    }
 
-                if (data.state === "playing" && data.questionIndex !== currentQIndex) {
-                    currentQIndex = data.questionIndex;
-                    renderQuestion(currentQIndex);
-                } else if (data.state === "ended") {
-                    showLeaderboard();
-                }
-            });
+    function createBlock(x, y, z, w, h, d, color, isFloor) {
+      const el = document.createElement('a-box');
+      el.setAttribute('position', `${x} ${y} ${z}`);
+      el.setAttribute('width', w);
+      el.setAttribute('height', h);
+      el.setAttribute('depth', d);
+      el.setAttribute('color', color);
+      el.setAttribute('material', 'roughness: 0.7');
+      buildingContainer.appendChild(el);
+      blocks.push({ el, x, y, z, w, h, d, isFloor, detached: false, vx: 0, vy: 0, vz: 0 });
+    }
+
+    function detachNearbyBlocks(ix, iy, iz, radius, force) {
+      blocks.forEach(b => {
+        if (b.detached) return;
+        const dist = Math.hypot(b.x - ix, b.y - iy, b.z - iz);
+        if (dist < radius) {
+          b.detached = true;
+          b.vx = (b.x - ix + (Math.random() - 0.5)) * force;
+          b.vy = (Math.random() * 0.8 + 0.4) * force;
+          b.vz = (b.z - iz + (Math.random() - 0.5)) * force;
+        }
+      });
+    }
+
+    function spawnMeteor() {
+      const el = document.createElement('a-sphere');
+      const x = (Math.random() - 0.5) * 26;
+      const z = (Math.random() - 0.5) * 26;
+      const y = 32 + Math.random() * 12;
+      el.setAttribute('position', `${x} ${y} ${z}`);
+      el.setAttribute('radius', 1.1 + Math.random() * 0.8);
+      el.setAttribute('color', '#f97316');
+      el.setAttribute('material', 'emissive: #ea580c; emissiveIntensity: 0.8');
+      hazardContainer.appendChild(el);
+      meteors.push({ el, x, y, z, speed: 14 + Math.random() * 6 });
+    }
+
+    function spawnLightning() {
+      const lx = (Math.random() - 0.5) * 18;
+      const lz = (Math.random() - 0.5) * 18;
+      const bolt = document.createElement('a-cylinder');
+      bolt.setAttribute('position', `${lx} 15 ${lz}`);
+      bolt.setAttribute('radius', '0.25');
+      bolt.setAttribute('height', '30');
+      bolt.setAttribute('color', '#fef08a');
+      bolt.setAttribute('material', 'emissive: #fde047; emissiveIntensity: 2');
+      hazardContainer.appendChild(bolt);
+
+      detachNearbyBlocks(lx, 8, lz, 4.5, 5);
+      const pPos = playerRig.object3D.position;
+      if (Math.hypot(pPos.x - lx, pPos.z - lz) < 3.2) {
+        damagePlayer(35);
+      }
+      setTimeout(() => bolt.remove(), 180);
+    }
+
+    function damagePlayer(amount) {
+      if (gameState !== 'DISASTER') return;
+      health = Math.max(0, health - amount);
+      if (health <= 0) {
+        gameState = 'INTERMISSION';
+        timer = 6;
+        updateHUD('💀 YOU WERE ELIMINATED!');
+        resetPlayer();
+      }
+    }
+
+    function resetPlayer() {
+      health = 100;
+      playerRig.object3D.position.set(0, 0.6, 13);
+      velocityY = 0;
+    }
+
+    function updateHUD(statusText) {
+      vrTitle.setAttribute('value', statusText);
+      vrStats.setAttribute('value', `HP: ${Math.ceil(health)}%  |  SURVIVALS: ${wins}`);
+      uiStatus.textContent = statusText;
+      uiHp.textContent = `Health: ${Math.ceil(health)}% | Wins: ${wins}`;
+    }
+
+    // Round Loop Controller (1 second interval)
+    setInterval(() => {
+      timer--;
+      if (gameState === 'INTERMISSION') {
+        sky.setAttribute('color', '#60a5fa');
+        scene.setAttribute('fog', 'color', '#87CEEB');
+        floodWater.object3D.position.y = -2;
+        tornado.setAttribute('visible', 'false');
+        hazardContainer.innerHTML = '';
+        meteors = [];
+
+        if (timer <= 0) {
+          buildTower();
+          currentDisaster = DISASTERS[Math.floor(Math.random() * DISASTERS.length)];
+          gameState = 'DISASTER';
+          timer = currentDisaster.duration;
+          sky.setAttribute('color', currentDisaster.sky);
+          scene.setAttribute('fog', 'color', currentDisaster.fog);
+          if (currentDisaster.id === 'TORNADO') tornado.setAttribute('visible', 'true');
+        } else {
+          updateHUD(`NEXT ROUND IN ${timer}s`);
+        }
+      } else if (gameState === 'DISASTER') {
+        updateHUD(`${currentDisaster.name} (${timer}s)`);
+
+        if (currentDisaster.id === 'METEORS') {
+          spawnMeteor();
+          if (Math.random() > 0.4) spawnMeteor();
+        } else if (currentDisaster.id === 'EARTHQUAKE') {
+          detachNearbyBlocks((Math.random() - 0.5) * 8, Math.random() * 10, (Math.random() - 0.5) * 8, 3.2, 3);
+        } else if (currentDisaster.id === 'BLIZZARD') {
+          if (Math.random() > 0.35) spawnLightning();
         }
 
-        function renderQuestion(index) {
-            showView("game-view");
-            if(index >= questions.length) {
-                if(isHost) endQuiz();
-                return;
-            }
+        if (timer <= 0) {
+          wins++;
+          gameState = 'INTERMISSION';
+          timer = 7;
+          resetPlayer();
+          updateHUD('🏆 YOU SURVIVED THE DISASTER!');
+        }
+      }
+    }, 1000);
 
-            const q = questions[index];
-            document.getElementById("question-text").innerText = q.q;
-            
-            const answersBox = document.getElementById("answers-box");
-            answersBox.innerHTML = "";
-            
-            q.a.forEach((ans, i) => {
-                let btn = document.createElement('button');
-                btn.className = `answer-btn ${colors[i]}`;
-                btn.innerText = ans;
-                
-                // Only players can click answers, host just watches
-                if (!isHost) {
-                    btn.onclick = () => submitAnswer(i, q.correct, btn);
-                }
-                answersBox.appendChild(btn);
-            });
+    // 60FPS Physics & Hazard Loop
+    let lastTime = performance.now();
+    function gameLoop(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
 
-            if(isHost) {
-                document.getElementById("host-controls").style.display = "block";
+      const pPos = playerRig.object3D.position;
+
+      // Gravity & Floor Collision
+      velocityY -= 20 * dt;
+      pPos.y += velocityY * dt;
+      isGrounded = false;
+
+      // Island ground check
+      const distFromCenter = Math.hypot(pPos.x, pPos.z);
+      if (distFromCenter < 22 && pPos.y <= 0.5) {
+        pPos.y = 0.5;
+        velocityY = 0;
+        isGrounded = true;
+      }
+
+      // Walkable Tower Floors & Ramps
+      blocks.forEach(b => {
+        if (!b.detached && b.isFloor) {
+          const halfW = b.w / 2;
+          const halfD = b.d / 2;
+          if (Math.abs(pPos.x - b.x) < halfW && Math.abs(pPos.z - b.z) < halfD) {
+            const topY = b.y + b.h / 2;
+            if (pPos.y >= topY - 0.4 && pPos.y <= topY + 0.35 && velocityY <= 0) {
+              pPos.y = topY;
+              velocityY = 0;
+              isGrounded = true;
             }
+          }
         }
 
-        window.submitAnswer = async function(selectedIndex, correctIndex, clickedBtn) {
-            // Disable buttons after answering to prevent spamming
-            const buttons = document.querySelectorAll('.answer-btn');
-            buttons.forEach(b => b.disabled = true);
-
-            if (selectedIndex === correctIndex) {
-                myScore += 1000;
-                clickedBtn.style.border = "5px solid white"; // Highlight correct
-                // Sync score to database
-                await updateDoc(doc(db, "live_games", gamePin, "players", playerName), { score: myScore });
-            } else {
-                clickedBtn.style.opacity = "0.5"; // Dim wrong answer
-            }
+        // Animate detached flying/falling blocks
+        if (b.detached) {
+          b.vy -= 14 * dt;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.z += b.vz * dt;
+          b.el.object3D.position.set(b.x, b.y, b.z);
+          b.el.object3D.rotation.x += 2 * dt;
+          b.el.object3D.rotation.z += 2 * dt;
         }
+      });
 
-        window.nextQuestion = async function() {
-            const nextIdx = currentQIndex + 1;
-            if (nextIdx < questions.length) {
-                await updateDoc(doc(db, "live_games", gamePin), { questionIndex: nextIdx });
-            } else {
-                endQuiz();
-            }
+      // Active Disaster Physics
+      if (gameState === 'DISASTER' && currentDisaster) {
+        if (currentDisaster.id === 'FLOOD') {
+          floodWater.object3D.position.y += 0.38 * dt;
+          if (pPos.y < floodWater.object3D.position.y + 0.3) {
+            damagePlayer(25 * dt);
+          }
+        } else if (currentDisaster.id === 'EARTHQUAKE') {
+          buildingContainer.object3D.position.x = (Math.random() - 0.5) * 0.35;
+          buildingContainer.object3D.position.z = (Math.random() - 0.5) * 0.35;
+        } else if (currentDisaster.id === 'TORNADO') {
+          tornadoAngle += 1.4 * dt;
+          const tx = Math.cos(tornadoAngle) * 7.5;
+          const tz = Math.sin(tornadoAngle) * 7.5;
+          tornado.object3D.position.set(tx, 0, tz);
+          tornado.object3D.rotation.y += 8 * dt;
+          detachNearbyBlocks(tx, 5, tz, 4.2, 6);
+          if (Math.hypot(pPos.x - tx, pPos.z - tz) < 3.5) {
+            velocityY = 9;
+            damagePlayer(20 * dt);
+          }
+        } else if (currentDisaster.id === 'BLIZZARD') {
+          // Wind push
+          pPos.x += 1.8 * dt;
         }
+      } else {
+        buildingContainer.object3D.position.set(0, 0, 0);
+      }
 
-        window.endQuiz = async function() {
-            if(isHost) {
-                await updateDoc(doc(db, "live_games", gamePin), { state: "ended" });
-            }
+      // Update Meteors
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.y -= m.speed * dt;
+        m.el.object3D.position.y = m.y;
+        if (m.y <= 0.5) {
+          detachNearbyBlocks(m.x, m.y, m.z, 5.5, 7);
+          if (Math.hypot(pPos.x - m.x, pPos.z - m.z) < 4.5) {
+            damagePlayer(30);
+          }
+          m.el.remove();
+          meteors.splice(i, 1);
         }
+      }
 
-        async function showLeaderboard() {
-            showView("leaderboard-view");
-            const list = document.getElementById("final-scores-list");
-            list.innerHTML = "<h2>Loading scores...</h2>";
-            
-            const q = query(collection(db, "live_games", gamePin, "players"), orderBy("score", "desc"));
-            const querySnapshot = await getDocs(q);
-            
-            list.innerHTML = "";
-            let rank = 1;
-            querySnapshot.forEach((doc) => {
-                const data = doc.data();
-                list.innerHTML += `<h2 style="margin: 10px 0;">#${rank} ${doc.id} - ${data.score} pts</h2>`;
-                rank++;
-            });
-        }
-    </script>
+      // Ocean drown check
+      if (pPos.y < -0.5) {
+        damagePlayer(100);
+      }
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    buildTower();
+    requestAnimationFrame(gameLoop);
+  </script>
 </body>
 </html>
