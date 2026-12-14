@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luke Timmins | Project Portfolio &amp; Timeline</title>
+  <title>Luke Timmins | Project Portfolio & Timeline</title>
   <style>
     :root {
-      --bg-page: #0d1117;
+      --bg-primary: #0f1117;
       --bg-card: #161b22;
-      --bg-elevated: #21262d;
-      --border-color: #30363d;
-      --accent-blue: #58a6ff;
-      --accent-green: #3fb950;
+      --bg-card-hover: #1c222b;
+      --border-color: #2b323d;
       --text-primary: #f0f6fc;
       --text-secondary: #8b949e;
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --badge-bg: #21262d;
     }
 
     * {
@@ -22,102 +23,98 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: var(--bg-page);
+      background-color: var(--bg-primary);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
-      min-height: 100vh;
     }
 
-    /* Top Navigation Bar */
-    nav {
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border-color);
-      padding: 16px 24px;
+    /* Header & Navigation */
+    header {
       position: sticky;
       top: 0;
-      z-index: 50;
-    }
-
-    .nav-inner {
-      max-width: 900px;
-      margin: 0 auto;
+      z-index: 100;
+      background: rgba(15, 17, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      text-decoration: none;
     }
 
     .status-dot {
       width: 9px;
       height: 9px;
-      border-radius: 50%;
       background-color: var(--accent-green);
+      border-radius: 50%;
       display: inline-block;
     }
 
-    .nav-links {
+    nav {
       display: flex;
-      gap: 20px;
-      font-size: 0.9rem;
+      gap: 1.5rem;
     }
 
-    .nav-links a {
+    nav a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--accent-blue);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
-    }
-
-    /* Home Section */
-    .home-section {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 28px;
-      margin-bottom: 48px;
-    }
-
-    .home-section h1 {
-      font-size: 1.9rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+    nav a:hover {
       color: var(--text-primary);
     }
 
-    .home-subtitle {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      margin-bottom: 24px;
+    /* Layout Container */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
     }
 
+    section {
+      margin-bottom: 4rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    /* Featured First Project Box */
     .featured-box {
-      background-color: var(--bg-page);
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-left: 4px solid var(--accent-blue);
-      border-radius: 8px;
-      padding: 20px;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-top: 1.5rem;
     }
 
     .featured-header {
@@ -125,477 +122,375 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .featured-header h2 {
-      font-size: 1.25rem;
-      color: var(--accent-blue);
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
     }
 
     .cost-pill {
-      background-color: var(--bg-elevated);
+      background: var(--badge-bg);
       border: 1px solid var(--border-color);
       color: var(--accent-green);
-      font-size: 0.8rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
     }
 
     .story-list {
       list-style: none;
+      margin-top: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 0.85rem;
     }
 
     .story-list li {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      padding-left: 1rem;
+      border-left: 2px solid var(--accent-blue);
+      color: var(--text-secondary);
     }
 
-    .story-step-title {
-      font-weight: 600;
-      font-size: 0.92rem;
+    .story-list strong {
       color: var(--text-primary);
     }
 
-    .story-step-desc {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    /* Timeline Section */
-    .section-heading {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      margin-bottom: 28px;
-    }
-
+    /* Vertical Timeline */
     .timeline {
       position: relative;
-      padding-left: 28px;
-      border-left: 2px solid var(--border-color);
+      padding-left: 2rem;
+      margin-top: 2rem;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 1.5rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: var(--border-color);
     }
 
     .timeline-item {
       position: relative;
-      background-color: var(--bg-card);
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 20px;
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .timeline-item:hover {
       border-color: var(--accent-blue);
-      background-color: #1c2128;
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
     }
 
-    .timeline-dot {
+    .timeline-item::before {
+      content: "";
       position: absolute;
-      left: -35px;
-      top: 24px;
-      width: 12px;
-      height: 12px;
+      left: -2rem;
+      top: 1.7rem;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background-color: var(--accent-blue);
-      border: 2px solid var(--bg-page);
+      background: var(--accent-blue);
+      border: 2px solid var(--bg-primary);
+      transform: translateX(2px);
     }
 
-    .item-meta {
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 0.6rem;
     }
 
-    .item-date {
-      font-size: 0.82rem;
-      font-weight: 600;
+    .card-date {
       color: var(--accent-blue);
+      font-size: 0.85rem;
+      font-weight: 600;
     }
 
-    .item-badge {
-      font-size: 0.75rem;
-      background-color: var(--bg-elevated);
+    .card-category {
+      background: var(--badge-bg);
       border: 1px solid var(--border-color);
       color: var(--text-secondary);
-      padding: 2px 8px;
-      border-radius: 4px;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
     }
 
     .timeline-item h3 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-      color: var(--text-primary);
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
     }
 
     .timeline-item p {
-      font-size: 0.92rem;
       color: var(--text-secondary);
-      margin-bottom: 14px;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
     }
 
     .tag {
-      font-size: 0.75rem;
-      background-color: var(--bg-elevated);
+      background: var(--badge-bg);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
-      padding: 3px 8px;
-      border-radius: 4px;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
     }
 
-    .view-updates-link {
-      font-size: 0.85rem;
-      font-weight: 600;
+    .updates-link {
       color: var(--accent-blue);
+      font-size: 0.88rem;
+      font-weight: 500;
     }
 
-    /* Solid Modal for Project Updates */
-    .modal-backdrop {
+    /* Update History Modal */
+    .modal-overlay {
+      display: none;
       position: fixed;
       inset: 0;
-      background-color: rgba(1, 4, 9, 0.8);
-      display: none;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 200;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      z-index: 100;
+      padding: 1rem;
     }
 
-    .modal-backdrop.open {
+    .modal-overlay.active {
       display: flex;
     }
 
-    .modal-box {
-      background-color: var(--bg-card);
+    .modal-card {
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
+      border-radius: 12px;
+      max-width: 550px;
       width: 100%;
-      max-width: 600px;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 28px;
+      padding: 1.75rem;
       position: relative;
     }
 
     .modal-close {
       position: absolute;
-      top: 18px;
-      right: 18px;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      font-size: 1.1rem;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.4rem;
       cursor: pointer;
     }
 
     .modal-close:hover {
-      border-color: #f85149;
-      color: #f85149;
-    }
-
-    .modal-date {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent-blue);
-      margin-bottom: 4px;
-    }
-
-    .modal-title {
-      font-size: 1.45rem;
-      margin-bottom: 10px;
-      padding-right: 36px;
-    }
-
-    .modal-summary {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
-    .updates-title {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
-
-    .updates-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .update-card {
-      background-color: var(--bg-page);
-      border: 1px solid var(--border-color);
-      border-left: 3px solid var(--accent-green);
-      border-radius: 6px;
-      padding: 12px 14px;
-    }
-
-    .update-card-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent-green);
-      margin-bottom: 4px;
-    }
-
-    .update-card p {
-      font-size: 0.9rem;
       color: var(--text-primary);
     }
 
-    .btn-link {
-      display: inline-block;
-      background-color: #238636;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 6px;
-      border: 1px solid rgba(240, 246, 252, 0.1);
+    .modal-updates {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
 
-    .btn-link:hover {
-      background-color: #2ea043;
+    .update-entry {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+
+    .update-entry-date {
+      font-size: 0.8rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 0.9rem 1rem;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      nav {
+        gap: 1rem;
+        font-size: 0.88rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="nav-inner">
-      <div class="brand">
-        <span class="status-dot"></span>
-        <span>1lukedev • Portfolio</span>
-      </div>
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#timeline-section">Project Timeline</a>
-      </div>
-    </div>
-  </nav>
+  <header>
+    <a href="../" class="brand">
+      <span class="status-dot"></span>
+      <span>1lukedev • Portfolio</span>
+    </a>
+    <nav>
+      <a href="../">Home</a>
+      <a href="#timeline-section">Project Timeline</a>
+      <a href="#ai-projects-section">AI Projects</a>
+    </nav>
+  </header>
 
-  <main class="container">
-    <!-- HOME SECTION -->
-    <section id="home" class="home-section">
+  <main>
+    <!-- Intro & Featured Domain Project -->
+    <section id="intro">
       <h1>Welcome to My Project Portfolio</h1>
-      <p class="home-subtitle">Here is how my first major web project started and evolved over time.</p>
+      <p class="subtitle">Here is how my first major web project started and evolved over time.</p>
 
       <div class="featured-box">
         <div class="featured-header">
           <h2>First Project: rickrolling.co.uk</h2>
           <span class="cost-pill">Domain Cost: £78.99 / 1 Year</span>
         </div>
-        <p style="color: var(--text-secondary); font-size: 0.93rem;">
-          My flagship custom domain project hosted on GitHub Pages with HTTPS. Here is the story so far:
-        </p>
-
+        <p style="color: var(--text-secondary);">My flagship custom domain project hosted on GitHub Pages with HTTPS. Here is the story so far:</p>
         <ul class="story-list">
-          <li>
-            <span class="story-step-title">1. Bought the Domain (3 Months Ago — September 2026)</span>
-            <span class="story-step-desc">Purchased <strong>rickrolling.co.uk</strong> for <strong>£78.99 for a full year</strong> and connected the DNS records to GitHub Pages.</span>
-          </li>
-          <li>
-            <span class="story-step-title">2. Rickrolled Lots of People (1 Month Later — October 2026)</span>
-            <span class="story-step-desc">Launched the live interactive layout and used the custom domain to successfully rickroll loads of people.</span>
-          </li>
-          <li>
-            <span class="story-step-title">3. Major Improvements (2 Days Ago — December 2026)</span>
-            <span class="story-step-desc">Updated the site structure, refined the pages, and added this dedicated project portfolio timeline.</span>
-          </li>
+          <li><strong>1. Bought the Domain (3 Months Ago — September 2026)</strong><br>Purchased <em>rickrolling.co.uk</em> for <em>£78.99 for a full year</em> and connected the DNS records to GitHub Pages.</li>
+          <li><strong>2. Rickrolled Lots of People (1 Month Later — October 2026)</strong><br>Launched the live interactive layout and used the custom domain to successfully rickroll loads of people.</li>
+          <li><strong>3. Major Improvements (2 Days Ago — December 2026)</strong><br>Updated the site structure, refined the pages, and added this dedicated project portfolio timeline.</li>
         </ul>
       </div>
     </section>
 
-    <!-- TIMELINE SECTION -->
+    <!-- Project Timeline Section (iMedia card removed) -->
     <section id="timeline-section">
-      <h2 class="section-heading">Project Timeline &amp; Updates</h2>
-      <p class="section-sub">Click on any project below to view its full update history and changelog.</p>
+      <h2>Project Timeline & Updates</h2>
+      <p class="subtitle">Click on any project below to view its full update history and changelog.</p>
 
-      <div class="timeline" id="timeline"></div>
+      <div class="timeline">
+        <!-- Project 1: rickrolling.co.uk -->
+        <div class="timeline-item" onclick="openModal('rickrolling')">
+          <div class="card-top">
+            <span class="card-date">3 Months Ago → 2 Days Ago</span>
+            <span class="card-category">First Project</span>
+          </div>
+          <h3>rickrolling.co.uk</h3>
+          <p>Bought 3 months ago for £78.99 for a year, used a month later to rickroll lots of people, and upgraded 2 days ago.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">GitHub Pages</span>
+            <span class="tag">Custom Domain</span>
+          </div>
+          <span class="updates-link">Click to view 3 updates →</span>
+        </div>
+
+        <!-- Project 2: Quest 3S OpenXR -->
+        <div class="timeline-item" onclick="openModal('quest3s')">
+          <div class="card-top">
+            <span class="card-date">December 2026</span>
+            <span class="card-category">Mixed Reality</span>
+          </div>
+          <h3>Quest 3S OpenXR Passthrough Playground</h3>
+          <p>Standalone mixed-reality physics sandbox built in Godot 4 for the Meta Quest 3S.</p>
+          <div class="tags">
+            <span class="tag">Godot 4</span>
+            <span class="tag">OpenXR</span>
+            <span class="tag">Meta Quest 3S</span>
+          </div>
+          <span class="updates-link">Click to view 2 updates →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- New AI Projects Section -->
+    <section id="ai-projects-section">
+      <h2>AI Projects</h2>
+      <p class="subtitle">Intelligent agents and automated tools built to streamline workflows and grading.</p>
+
+      <div class="timeline">
+        <!-- AI Project 1: Dynamic Marking Agent -->
+        <div class="timeline-item" onclick="openModal('marking-agent')">
+          <div class="card-top">
+            <span class="card-date">December 2026</span>
+            <span class="card-category">AI Agent</span>
+          </div>
+          <h3>Dynamic Marking Agent</h3>
+          <p>Automated AI grading and feedback engine that dynamically evaluates responses against custom mark schemes and rubrics.</p>
+          <div class="tags">
+            <span class="tag">AI / LLM</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Prompt Engineering</span>
+            <span class="tag">Automated Grading</span>
+          </div>
+          <span class="updates-link">Click to view 1 update →</span>
+        </div>
+      </div>
     </section>
   </main>
 
-  <!-- MODAL FOR UPDATES -->
-  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
-      <div class="modal-date" id="modal-date"></div>
-      <h3 class="modal-title" id="modal-title"></h3>
-      <p class="modal-summary" id="modal-summary"></p>
-      <div class="updates-title">Project Updates</div>
-      <div class="updates-list" id="modal-updates"></div>
-      <div id="modal-actions"></div>
+  <!-- Changelog Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal(event, true)">&times;</button>
+      <h3 id="modalTitle">Project Updates</h3>
+      <div class="modal-updates" id="modalUpdates"></div>
     </div>
   </div>
 
   <script>
-    const projects = [
-      {
-        date: '3 Months Ago → 2 Days Ago',
-        badge: 'First Project',
-        title: 'rickrolling.co.uk',
-        summary: 'Bought 3 months ago for £78.99 for a year, used a month later to rickroll lots of people, and upgraded 2 days ago.',
-        tags: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'Custom Domain'],
-        liveUrl: 'https://rickrolling.co.uk',
+    const projectUpdates = {
+      rickrolling: {
+        title: "rickrolling.co.uk — Update History",
         updates: [
-          {
-            version: 'Latest Improvement',
-            when: '2 Days Ago (December 2026)',
-            text: 'Improved the website layout, cleaned up the code, and added the /Portfolio route to track all projects.'
-          },
-          {
-            version: 'Mass Rickroll Launch',
-            when: '1 Month After Purchase (October 2026)',
-            text: 'Rolled out the multi-page interactive site and successfully rickrolled lots of people with the live link.'
-          },
-          {
-            version: 'Domain Purchase & Setup',
-            when: '3 Months Ago (September 2026)',
-            text: 'Bought rickrolling.co.uk for £78.99 for 1 year and configured DNS + HTTPS on GitHub Pages.'
-          }
+          { date: "December 2026 (2 Days Ago)", text: "Redesigned site structure, refined layout responsiveness, and launched the dedicated Project Portfolio timeline." },
+          { date: "October 2026", text: "Deployed interactive landing pages and shared the domain to successfully rickroll loads of people." },
+          { date: "September 2026", text: "Purchased rickrolling.co.uk (£78.99/year) and configured Fasthosts DNS records with GitHub Pages HTTPS." }
         ]
       },
-      {
-        date: 'December 2026',
-        badge: 'Mixed Reality',
-        title: 'Quest 3S OpenXR Passthrough Playground',
-        summary: 'Standalone mixed-reality physics sandbox built in Godot 4 for the Meta Quest 3S.',
-        tags: ['Godot 4', 'OpenXR', 'Meta Quest 3S'],
+      quest3s: {
+        title: "Quest 3S OpenXR Passthrough Playground — Update History",
         updates: [
-          {
-            version: 'v0.4 — Passthrough Working',
-            when: 'December 2026',
-            text: 'Got real-world camera passthrough rendering cleanly behind interactive 3D rigid bodies.'
-          },
-          {
-            version: 'v0.1 — First Quest Build',
-            when: 'December 2026',
-            text: 'Exported initial APK and sideloaded onto Quest 3S via ADB.'
-          }
+          { date: "December 2026", text: "Compiled and deployed standalone APK to Meta Quest 3S with working OpenXR passthrough and rigid-body physics." },
+          { date: "December 2026", text: "Initial Godot 4 project setup with OpenXR hand/controller tracking and passthrough environment configuration." }
         ]
       },
-      {
-        date: 'October 2026',
-        badge: 'Web App',
-        title: 'OCR Creative iMedia Live Multiplayer Quiz',
-        summary: 'Real-time Kahoot-style revision quiz powered by Firebase Firestore in a single HTML file.',
-        tags: ['Firebase Firestore', 'JavaScript', 'HTML/CSS'],
+      "marking-agent": {
+        title: "Dynamic Marking Agent — Update History",
         updates: [
-          {
-            version: 'v1.1 — Live Scoreboard',
-            when: 'October 2026',
-            text: 'Added instant score syncing, timers, and host controls for multiplayer sessions.'
-          },
-          {
-            version: 'v1.0 — Initial Release',
-            when: 'October 2026',
-            text: 'Built real-time room joining and question syncing with Firestore.'
-          }
+          { date: "December 2026", text: "Built initial agent prototype supporting dynamic mark scheme parsing, point-by-point grading, and structured student feedback." }
         ]
       }
-    ];
+    };
 
-    const timelineEl = document.getElementById('timeline');
-    const modalBackdrop = document.getElementById('modal-backdrop');
-    const modalClose = document.getElementById('modal-close');
+    function openModal(projectKey) {
+      const data = projectUpdates[projectKey];
+      if (!data) return;
 
-    projects.forEach((project) => {
-      const card = document.createElement('div');
-      card.className = 'timeline-item';
-      card.innerHTML = `
-        <span class="timeline-dot"></span>
-        <div class="item-meta">
-          <span class="item-date">${project.date}</span>
-          <span class="item-badge">${project.badge}</span>
+      document.getElementById("modalTitle").textContent = data.title;
+      const container = document.getElementById("modalUpdates");
+      container.innerHTML = data.updates.map(u => `
+        <div class="update-entry">
+          <div class="update-entry-date">${u.date}</div>
+          <div style="color: var(--text-secondary); font-size: 0.92rem;">${u.text}</div>
         </div>
-        <h3>${project.title}</h3>
-        <p>${project.summary}</p>
-        <div class="tags">
-          ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
-        </div>
-        <span class="view-updates-link">Click to view ${project.updates.length} updates &rarr;</span>
-      `;
-      card.addEventListener('click', () => openModal(project));
-      timelineEl.appendChild(card);
-    });
+      `).join("");
 
-    function openModal(project) {
-      document.getElementById('modal-date').textContent = project.date;
-      document.getElementById('modal-title').textContent = project.title;
-      document.getElementById('modal-summary').textContent = project.summary;
-
-      const updatesList = document.getElementById('modal-updates');
-      updatesList.innerHTML = project.updates.map(u => `
-        <div class="update-card">
-          <div class="update-card-top">
-            <span>${u.version}</span>
-            <span>${u.when}</span>
-          </div>
-          <p>${u.text}</p>
-        </div>
-      `).join('');
-
-      const actionsEl = document.getElementById('modal-actions');
-      actionsEl.innerHTML = project.liveUrl
-        ? `<a href="${project.liveUrl}" target="_blank" rel="noopener" class="btn-link">Visit Live Site &nearr;</a>`
-        : '';
-
-      modalBackdrop.classList.add('open');
+      document.getElementById("modalOverlay").classList.add("active");
     }
 
-    function closeModal() {
-      modalBackdrop.classList.remove('open');
+    function closeModal(event, force = false) {
+      if (force || event.target.id === "modalOverlay") {
+        document.getElementById("modalOverlay").classList.remove("active");
+      }
     }
-
-    modalClose.addEventListener('click', closeModal);
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) closeModal();
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
   </script>
 </body>
 </html>
