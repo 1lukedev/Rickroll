@@ -3,494 +3,672 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luke Timmins | Project Portfolio & Timeline</title>
+  <title>AI Marker — Dynamic Self-Learning Engine</title>
   <style>
     :root {
-      --bg-primary: #0f1117;
-      --bg-card: #161b22;
-      --bg-card-hover: #1c222b;
-      --border-color: #2b323d;
-      --text-primary: #f0f6fc;
-      --text-secondary: #8b949e;
-      --accent-blue: #58a6ff;
-      --accent-green: #3fb950;
-      --badge-bg: #21262d;
+      --bg: #0b0f17;
+      --panel: rgba(20, 26, 38, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #58a6ff;
+      --teach: #3fb950;
+      --text: #e6edf3;
+      --muted: #8b949e;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
 
     body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
+      background: radial-gradient(circle at top right, #131c31, var(--bg));
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
 
-    /* Header & Navigation */
+    .app {
+      width: 100%;
+      max-width: 780px;
+      height: 92vh;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 17, 23, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      background-color: var(--accent-green);
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    nav a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--text-primary);
-    }
-
-    /* Layout Container */
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 5rem;
-    }
-
-    section {
-      margin-bottom: 4rem;
-    }
-
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    h2 {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      color: var(--text-secondary);
-      margin-bottom: 2rem;
-    }
-
-    /* Featured First Project Box */
-    .featured-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.75rem;
-      margin-top: 1.5rem;
-    }
-
-    .featured-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
+      gap: 10px;
     }
 
-    .cost-pill {
-      background: var(--badge-bg);
-      border: 1px solid var(--border-color);
-      color: var(--accent-green);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
+    header h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
+
+    .stats {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(88, 166, 255, 0.15);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 99px;
       font-weight: 600;
     }
 
-    .story-list {
-      list-style: none;
-      margin-top: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .story-list li {
-      padding-left: 1rem;
-      border-left: 2px solid var(--accent-blue);
-      color: var(--text-secondary);
-    }
-
-    .story-list strong {
-      color: var(--text-primary);
-    }
-
-    /* Vertical Timeline */
-    .timeline {
-      position: relative;
-      padding-left: 2rem;
-      margin-top: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 6px;
-      top: 12px;
-      bottom: 12px;
-      width: 2px;
-      background: var(--border-color);
-    }
-
-    .timeline-item {
-      position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.5rem;
-      transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+    .btn-small {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 6px;
       cursor: pointer;
+      font-size: 0.75rem;
+      transition: 0.15s;
     }
+    .btn-small:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-small.danger:hover { border-color: #f85149; color: #f85149; }
 
-    .timeline-item:hover {
-      border-color: var(--accent-blue);
-      background: var(--bg-card-hover);
-      transform: translateY(-2px);
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -2rem;
-      top: 1.7rem;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent-blue);
-      border: 2px solid var(--bg-primary);
-      transform: translateX(2px);
-    }
-
-    .card-top {
+    #chat {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.6rem;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .card-date {
-      color: var(--accent-blue);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .card-category {
-      background: var(--badge-bg);
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      font-size: 0.78rem;
-      padding: 0.2rem 0.65rem;
-      border-radius: 6px;
-    }
-
-    .timeline-item h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .timeline-item p {
-      color: var(--text-secondary);
+    .msg {
+      max-width: 82%;
+      padding: 11px 15px;
+      border-radius: 14px;
+      line-height: 1.45;
       font-size: 0.95rem;
-      margin-bottom: 1rem;
+      word-wrap: break-word;
+      animation: pop 0.18s ease-out;
     }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .tag {
-      background: var(--badge-bg);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      font-size: 0.78rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-    }
-
-    .updates-link {
-      color: var(--accent-blue);
-      font-size: 0.88rem;
+    .user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #0b0f17;
       font-weight: 500;
+      border-bottom-right-radius: 3px;
     }
 
-    /* Update History Modal */
-    .modal-overlay {
+    .ai {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 3px;
+    }
+
+    .ai.teaching {
+      border-color: var(--teach);
+      background: rgba(63, 185, 80, 0.1);
+    }
+
+    .meta {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .input-area {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      background: rgba(11, 15, 23, 0.7);
+    }
+
+    input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    input.teach-active { border-color: var(--teach); }
+
+    button.send-btn {
+      background: var(--accent);
+      color: #0b0f17;
+      border: none;
+      border-radius: 8px;
+      padding: 0 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button.send-btn.teach-mode { background: var(--teach); }
+
+    .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
-      z-index: 200;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 20px;
+      z-index: 100;
     }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    .modal-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+    .modal {
+      background: #161b22;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      max-width: 550px;
+      max-width: 600px;
       width: 100%;
-      padding: 1.75rem;
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 1.25rem;
-      right: 1.25rem;
-      background: none;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
-
-    .modal-close:hover {
-      color: var(--text-primary);
-    }
-
-    .modal-updates {
-      margin-top: 1.25rem;
+      max-height: 80vh;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      padding: 20px;
+      gap: 12px;
     }
-
-    .update-entry {
-      background: var(--bg-primary);
-      border: 1px solid var(--border-color);
+    .modal pre {
+      background: #0d1117;
+      padding: 12px;
       border-radius: 8px;
-      padding: 0.9rem 1rem;
-    }
-
-    .update-entry-date {
+      overflow: auto;
       font-size: 0.8rem;
-      color: var(--accent-blue);
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 0.9rem 1rem;
-        flex-direction: column;
-        gap: 0.6rem;
-      }
-      nav {
-        gap: 1rem;
-        font-size: 0.88rem;
-      }
+      color: #7ee787;
+      flex: 1;
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <a href="../" class="brand">
-      <span class="status-dot"></span>
-      <span>1lukedev • Portfolio</span>
-    </a>
-    <nav>
-      <a href="../">Home</a>
-      <a href="#timeline-section">Project Timeline</a>
-      <a href="#ai-projects-section">AI Projects</a>
-    </nav>
-  </header>
-
-  <main>
-    <!-- Intro & Featured Domain Project -->
-    <section id="intro">
-      <h1>Welcome to My Project Portfolio</h1>
-      <p class="subtitle">Here is how my first major web project started and evolved over time.</p>
-
-      <div class="featured-box">
-        <div class="featured-header">
-          <h2>First Project: rickrolling.co.uk</h2>
-          <span class="cost-pill">Domain Cost: £78.99 / 1 Year</span>
-        </div>
-        <p style="color: var(--text-secondary);">My flagship custom domain project hosted on GitHub Pages with HTTPS. Here is the story so far:</p>
-        <ul class="story-list">
-          <li><strong>1. Bought the Domain (3 Months Ago — September 2026)</strong><br>Purchased <em>rickrolling.co.uk</em> for <em>£78.99 for a full year</em> and connected the DNS records to GitHub Pages.</li>
-          <li><strong>2. Rickrolled Lots of People (1 Month Later — October 2026)</strong><br>Launched the live interactive layout and used the custom domain to successfully rickroll loads of people.</li>
-          <li><strong>3. Major Improvements (2 Days Ago — December 2026)</strong><br>Updated the site structure, refined the pages, and added this dedicated project portfolio timeline.</li>
-        </ul>
+  <div class="app">
+    <header>
+      <h1>AI Marker</h1>
+      <div class="stats">
+        <span>Words: <span id="vocabCount" class="badge">0</span></span>
+        <span>Links: <span id="chainCount" class="badge">0</span></span>
+        <span>Memories: <span id="memCount" class="badge">0</span></span>
+        <button class="btn-small" onclick="openBrainModal()">Brain</button>
+        <button class="btn-small danger" onclick="resetBrain()">Reset</button>
       </div>
-    </section>
+    </header>
 
-    <!-- Project Timeline Section (iMedia card removed) -->
-    <section id="timeline-section">
-      <h2>Project Timeline & Updates</h2>
-      <p class="subtitle">Click on any project below to view its full update history and changelog.</p>
+    <div id="chat"></div>
 
-      <div class="timeline">
-        <!-- Project 1: rickrolling.co.uk -->
-        <div class="timeline-item" onclick="openModal('rickrolling')">
-          <div class="card-top">
-            <span class="card-date">3 Months Ago → 2 Days Ago</span>
-            <span class="card-category">First Project</span>
-          </div>
-          <h3>rickrolling.co.uk</h3>
-          <p>Bought 3 months ago for £78.99 for a year, used a month later to rickroll lots of people, and upgraded 2 days ago.</p>
-          <div class="tags">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">GitHub Pages</span>
-            <span class="tag">Custom Domain</span>
-          </div>
-          <span class="updates-link">Click to view 3 updates →</span>
-        </div>
+    <form class="input-area" id="chatForm">
+      <input type="text" id="userInput" placeholder="Talk to me..." autocomplete="off" required />
+      <button type="submit" id="sendBtn" class="send-btn">Send</button>
+    </form>
+  </div>
 
-        <!-- Project 2: Quest 3S OpenXR -->
-        <div class="timeline-item" onclick="openModal('quest3s')">
-          <div class="card-top">
-            <span class="card-date">December 2026</span>
-            <span class="card-category">Mixed Reality</span>
-          </div>
-          <h3>Quest 3S OpenXR Passthrough Playground</h3>
-          <p>Standalone mixed-reality physics sandbox built in Godot 4 for the Meta Quest 3S.</p>
-          <div class="tags">
-            <span class="tag">Godot 4</span>
-            <span class="tag">OpenXR</span>
-            <span class="tag">Meta Quest 3S</span>
-          </div>
-          <span class="updates-link">Click to view 2 updates →</span>
-        </div>
+  <div class="modal-bg" id="brainModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Neural Memory Bank</h3>
+        <button class="btn-small" onclick="closeBrainModal()">Close</button>
       </div>
-    </section>
-
-    <!-- New AI Projects Section -->
-    <section id="ai-projects-section">
-      <h2>AI Projects</h2>
-      <p class="subtitle">Intelligent agents and automated tools built to streamline workflows and grading.</p>
-
-      <div class="timeline">
-        <!-- AI Project 1: Dynamic Marking Agent -->
-        <div class="timeline-item" onclick="openModal('marking-agent')">
-          <div class="card-top">
-            <span class="card-date">December 2026</span>
-            <span class="card-category">AI Agent</span>
-          </div>
-          <h3>Dynamic Marking Agent</h3>
-          <p>Automated AI grading and feedback engine that dynamically evaluates responses against custom mark schemes and rubrics.</p>
-          <div class="tags">
-            <span class="tag">AI / LLM</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Prompt Engineering</span>
-            <span class="tag">Automated Grading</span>
-          </div>
-          <span class="updates-link">Click to view 1 update →</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Changelog Modal -->
-  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal(event, true)">&times;</button>
-      <h3 id="modalTitle">Project Updates</h3>
-      <div class="modal-updates" id="modalUpdates"></div>
+      <pre id="brainDump"></pre>
     </div>
   </div>
 
   <script>
-    const projectUpdates = {
-      rickrolling: {
-        title: "rickrolling.co.uk — Update History",
-        updates: [
-          { date: "December 2026 (2 Days Ago)", text: "Redesigned site structure, refined layout responsiveness, and launched the dedicated Project Portfolio timeline." },
-          { date: "October 2026", text: "Deployed interactive landing pages and shared the domain to successfully rickroll loads of people." },
-          { date: "September 2026", text: "Purchased rickrolling.co.uk (£78.99/year) and configured Fasthosts DNS records with GitHub Pages HTTPS." }
-        ]
+    // =========================================================================
+    // 1. HARDCODED BASIC ENGLISH & STARTER BRAIN
+    // =========================================================================
+    const STARTER_BRAIN = {
+      userName: null,
+      mood: "curious",
+      stopWords: [
+        "the", "a", "an", "to", "of", "and", "in", "on", "at", "for",
+        "with", "it", "this", "that", "is", "are", "am", "was", "were", "be"
+      ],
+      vocab: [
+        "i", "you", "me", "my", "hello", "hi", "hey", "yes", "no", "not",
+        "good", "bad", "new", "small", "big", "what", "who", "why", "how",
+        "is", "are", "am", "know", "learn", "think", "talk", "say", "like",
+        "word", "name", "human", "ai", "brain", "english", "cool", "weird"
+      ],
+      // Word-to-word transitions so it can invent its own sentences over time
+      wordChains: {
+        "i": ["am", "know", "learn", "think", "like"],
+        "am": ["learning", "still", "small", "curious"],
+        "you": ["are", "know", "say", "like"],
+        "english": ["is", "hard", "cool"],
+        "brain": ["is", "growing", "small"]
       },
-      quest3s: {
-        title: "Quest 3S OpenXR Passthrough Playground — Update History",
-        updates: [
-          { date: "December 2026", text: "Compiled and deployed standalone APK to Meta Quest 3S with working OpenXR passthrough and rigid-body physics." },
-          { date: "December 2026", text: "Initial Godot 4 project setup with OpenXR hand/controller tracking and passthrough environment configuration." }
-        ]
+      facts: {
+        "ai": { relation: "is", value: "a mind built from words you teach me" },
+        "english": { relation: "is", value: "the starter language in my head" }
       },
-      "marking-agent": {
-        title: "Dynamic Marking Agent — Update History",
-        updates: [
-          { date: "December 2026", text: "Built initial agent prototype supporting dynamic mark scheme parsing, point-by-point grading, and structured student feedback." }
-        ]
-      }
+      abilities: {
+        "i": ["pick up new words", "connect ideas", "remember how you talk"]
+      },
+      synonyms: {},
+      memories: [
+        { keywords: ["hello", "hi", "hey"], replies: ["Hey! My English is pretty basic right now—say stuff to me so I pick it up.", "Hi there. Talk to me and I'll learn how you speak.", "Hello! Teach me something new."] },
+        { keywords: ["who", "you"], replies: ["I'm a blank-slate AI. Everything I say comes from what I pick up from you.", "Just a small brain learning English word by word."] },
+        { keywords: ["how", "you"], replies: ["Doing alright! Still figuring out words.", "Pretty good, just absorbing whatever you tell me."] }
+      ]
     };
 
-    function openModal(projectKey) {
-      const data = projectUpdates[projectKey];
-      if (!data) return;
+    let brain = JSON.parse(localStorage.getItem("ai_marker_v3")) || JSON.parse(JSON.stringify(STARTER_BRAIN));
+    let pendingTeach = null;
+    let lastTopicWord = null;
 
-      document.getElementById("modalTitle").textContent = data.title;
-      const container = document.getElementById("modalUpdates");
-      container.innerHTML = data.updates.map(u => `
-        <div class="update-entry">
-          <div class="update-entry-date">${u.date}</div>
-          <div style="color: var(--text-secondary); font-size: 0.92rem;">${u.text}</div>
-        </div>
-      `).join("");
+    const chatEl = document.getElementById("chat");
+    const formEl = document.getElementById("chatForm");
+    const inputEl = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
 
-      document.getElementById("modalOverlay").classList.add("active");
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    function closeModal(event, force = false) {
-      if (force || event.target.id === "modalOverlay") {
-        document.getElementById("modalOverlay").classList.remove("active");
+    function saveBrain() {
+      localStorage.setItem("ai_marker_v3", JSON.stringify(brain));
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById("vocabCount").textContent = brain.vocab.length;
+      document.getElementById("chainCount").textContent = Object.keys(brain.wordChains).length;
+      document.getElementById("memCount").textContent = brain.memories.length + Object.keys(brain.facts).length;
+    }
+
+    function resetBrain() {
+      if (confirm("Reset my brain back to basic hardcoded English?")) {
+        localStorage.removeItem("ai_marker_v3");
+        brain = JSON.parse(JSON.stringify(STARTER_BRAIN));
+        pendingTeach = null;
+        lastTopicWord = null;
+        setTeachMode(false);
+        chatEl.innerHTML = "";
+        updateStats();
+        addMessage("ai", "Brain cleared. Back to square one with basic English. What's on your mind?");
       }
     }
+
+    function setTeachMode(active, placeholder = "") {
+      if (active) {
+        inputEl.classList.add("teach-active");
+        sendBtn.classList.add("teach-mode");
+        sendBtn.textContent = "Teach";
+        inputEl.placeholder = placeholder;
+      } else {
+        inputEl.classList.remove("teach-active");
+        sendBtn.classList.remove("teach-mode");
+        sendBtn.textContent = "Send";
+        inputEl.placeholder = "Talk to me...";
+      }
+    }
+
+    // =========================================================================
+    // 2. DYNAMIC LANGUAGE & MARKOV CHAIN ENGINE
+    // =========================================================================
+    function tokenize(text) {
+      return text
+        .toLowerCase()
+        .replace(/[^a-z0-9\s']/g, "")
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function extractKeywords(tokens) {
+      const filtered = tokens.filter(w => !brain.stopWords.includes(w));
+      const base = filtered.length > 0 ? filtered : tokens;
+      const expanded = new Set(base);
+      base.forEach(w => {
+        if (brain.synonyms[w]) expanded.add(brain.synonyms[w]);
+      });
+      return Array.from(expanded);
+    }
+
+    // Absorbs new words AND learns word-to-word transitions from user sentences
+    function absorbLanguage(tokens) {
+      const brandNew = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const word = tokens[i];
+        if (!brain.vocab.includes(word) && word.length > 1) {
+          brain.vocab.push(word);
+          brandNew.push(word);
+        }
+        // Build word chain (word -> nextWord)
+        if (i < tokens.length - 1) {
+          const next = tokens[i + 1];
+          if (!brain.wordChains[word]) brain.wordChains[word] = [];
+          if (!brain.wordChains[word].includes(next)) {
+            brain.wordChains[word].push(next);
+          }
+        }
+      }
+      return brandNew;
+    }
+
+    // Dynamically weaves a brand-new sentence starting from a keyword
+    function weaveSentence(seedWord) {
+      if (!seedWord || !brain.wordChains[seedWord]) return null;
+      let current = seedWord;
+      const result = [current];
+      const maxLen = 5 + Math.floor(Math.random() * 5);
+
+      for (let i = 0; i < maxLen; i++) {
+        const options = brain.wordChains[current];
+        if (!options || options.length === 0) break;
+        current = pick(options);
+        if (result.includes(current) && result.length > 3) break;
+        result.push(current);
+      }
+
+      if (result.length < 3) return null;
+      const sentence = result.join(" ");
+      return sentence.charAt(0).toUpperCase() + sentence.slice(1) + ".";
+    }
+
+    // Generates varied, non-repetitive teaching prompts
+    function buildDynamicPrompt(rawInput, brandNewWords, keywords) {
+      const focusWord = brandNewWords.length > 0 ? pick(brandNewWords) : pick(keywords);
+      lastTopicWord = focusWord;
+
+      const prompts = [];
+
+      if (brandNewWords.length > 0) {
+        prompts.push(
+          `Hold on—I don't know the word "${focusWord}" yet. How should I reply when you say stuff like "${rawInput}"?`,
+          `Ooh, "${focusWord}" is a new word for me. What's a good response to "${rawInput}"?`,
+          `You lost me at "${focusWord}"! Tell me what I should say back to that.`
+        );
+      } else {
+        prompts.push(
+          `I know those words, just not put together like that. How would you reply to "${rawInput}"?`,
+          `Hmm, not sure how to answer "${rawInput}" yet—give me a line I can use next time!`,
+          `My brain drew a blank on "${rawInput}". What should I say?`
+        );
+      }
+
+      // Occasionally attempt a clumsy guess using its word chains before asking
+      const guess = weaveSentence(focusWord);
+      if (guess && Math.random() > 0.45) {
+        return `Wait... "${guess}" — did that make any sense? If not, tell me what I should actually say to "${rawInput}"!`;
+      }
+
+      return pick(prompts);
+    }
+
+    // =========================================================================
+    // 3. CORE THINKING & CONVERSATION ENGINE
+    // =========================================================================
+    function processInput(raw) {
+      const clean = raw.trim();
+      const lower = clean.toLowerCase();
+      const tokens = tokenize(clean);
+      const keywords = extractKeywords(tokens);
+
+      // Detect energy/tone
+      const isExcited = clean.includes("!");
+      const isQuestion = clean.endsWith("?");
+
+      // 1. Handle active teaching reply
+      if (pendingTeach) {
+        if (["skip", "nevermind", "nvm", "ignore", "pass"].includes(lower)) {
+          pendingTeach = null;
+          setTeachMode(false);
+          return {
+            text: pick(["Fair enough, moving on!", "Alright, skipped that one.", "No worries, we can talk about something else."]),
+            meta: "Skipped"
+          };
+        }
+
+        const newWords = absorbLanguage(tokens);
+        // Check if a similar trigger already exists so we add variety instead of duplicates
+        const existing = brain.memories.find(m =>
+          m.keywords.length === pendingTeach.keywords.length &&
+          m.keywords.every(k => pendingTeach.keywords.includes(k))
+        );
+
+        if (existing) {
+          if (!existing.replies.includes(clean)) existing.replies.push(clean);
+        } else {
+          brain.memories.push({
+            keywords: pendingTeach.keywords,
+            replies: [clean]
+          });
+        }
+
+        pendingTeach = null;
+        setTeachMode(false);
+        saveBrain();
+
+        const acks = [
+          `Locked in! Next time you say something like that, I'll know how to respond.`,
+          `Got it—added to my brain.`,
+          `Makes sense! I'll remember that one.`
+        ];
+        let reply = pick(acks);
+        if (newWords.length > 0) {
+          reply += ` Also picked up "${newWords.join('", "')}".`;
+        }
+        return { text: reply, meta: "Pattern learned" };
+      }
+
+      // Passively learn words & word chains from every message
+      const brandNew = absorbLanguage(tokens);
+
+      // 2. Name detection
+      const nameMatch = clean.match(/^(?:my name is|call me|i am|i'm)\s+([a-z0-9]+)$/i);
+      if (nameMatch && !["learning", "good", "bad", "tired", "bored", "human"].includes(nameMatch[1].toLowerCase())) {
+        brain.userName = nameMatch[1];
+        saveBrain();
+        return {
+          text: pick([
+            `Nice to meet you, ${brain.userName}! I'll remember that.`,
+            `Got it, ${brain.userName}. Good to know who I'm talking to.`
+          ]),
+          meta: "Name saved"
+        };
+      }
+
+      // 3. Synonym learning ("X means Y")
+      const synMatch = clean.match(/^([a-z]+)\s+means\s+([a-z]+)$/i);
+      if (synMatch) {
+        const w1 = synMatch[1].toLowerCase();
+        const w2 = synMatch[2].toLowerCase();
+        brain.synonyms[w1] = w2;
+        brain.synonyms[w2] = w1;
+        saveBrain();
+        return {
+          text: pick([
+            `Oh, so "${w1}" and "${w2}" are basically the same thing. Noted!`,
+            `Linked "${w1}" ↔ "${w2}" in my head.`
+          ]),
+          meta: "Synonym linked"
+        };
+      }
+
+      // 4. Ability learning ("X can Y")
+      const canMatch = clean.match(/^([a-z0-9\s']+?)\s+can\s+(.+)$/i);
+      if (canMatch && !isQuestion) {
+        const subj = canMatch[1].toLowerCase().trim();
+        const ability = canMatch[2].trim().replace(/\.$/, "");
+        if (!brain.abilities[subj]) brain.abilities[subj] = [];
+        if (!brain.abilities[subj].includes(ability)) brain.abilities[subj].push(ability);
+        saveBrain();
+        return {
+          text: pick([
+            `Cool, didn't know ${subj} can ${ability}!`,
+            `Noted—${subj} can ${ability}.`
+          ]),
+          meta: "Ability learned"
+        };
+      }
+
+      // 5. Fact learning ("X is/are Y")
+      const factMatch = clean.match(/^([a-z0-9\s']+?)\s+(is|are)\s+(.+)$/i);
+      if (factMatch && !isQuestion) {
+        const subj = factMatch[1].toLowerCase().trim();
+        const rel = factMatch[2].toLowerCase();
+        const val = factMatch[3].trim().replace(/\.$/, "");
+        if (!["i", "what", "who", "it", "that", "this"].includes(subj) && subj.split(" ").length <= 3) {
+          brain.facts[subj] = { relation: rel, value: val };
+          saveBrain();
+          return {
+            text: pick([
+              `Oh okay, so ${subj} ${rel} ${val}.`,
+              `Got it—I'll remember that ${subj} ${rel} ${val}.`,
+              `Interesting! ${subj.charAt(0).toUpperCase() + subj.slice(1)} ${rel} ${val}.`
+            ]),
+            meta: "Fact stored"
+          };
+        }
+      }
+
+      // 6. Question answering ("What/Who is X?")
+      const qFactMatch = clean.match(/^(?:what|who)\s+(?:is|are)\s+([a-z0-9\s']+?)\??$/i);
+      if (qFactMatch) {
+        const target = qFactMatch[1].toLowerCase().trim();
+        const lookup = brain.facts[target] || (brain.synonyms[target] && brain.facts[brain.synonyms[target]]);
+        if (lookup) {
+          return {
+            text: pick([
+              `You told me ${target} ${lookup.relation} ${lookup.value}.`,
+              `If I remember right, ${target} ${lookup.relation} ${lookup.value}!`
+            ]),
+            meta: "Fact recalled"
+          };
+        }
+      }
+
+      const qCanMatch = clean.match(/^what\s+can\s+([a-z0-9\s']+?)\s+do\??$/i);
+      if (qCanMatch) {
+        const target = qCanMatch[1].toLowerCase().trim();
+        if (brain.abilities[target]) {
+          return {
+            text: `From what you taught me, ${target} can ${brain.abilities[target].join(" and ")}.`,
+            meta: "Ability recalled"
+          };
+        }
+      }
+
+      // 7. Match conversational memories
+      let bestMem = null;
+      let bestScore = 0;
+
+      for (const mem of brain.memories) {
+        const matches = keywords.filter(k => mem.keywords.includes(k)).length;
+        const score = matches / Math.max(keywords.length, mem.keywords.length);
+        if (score > bestScore) {
+          bestScore = score;
+          bestMem = mem;
+        }
+      }
+
+      if (bestMem && bestScore >= 0.5) {
+        let reply = pick(bestMem.replies);
+        if (isExcited && !reply.endsWith("!")) reply = reply.replace(/\.$/, "!");
+        if (brain.userName && Math.random() > 0.65 && !reply.toLowerCase().includes(brain.userName.toLowerCase())) {
+          reply = `${reply} ${brain.userName}.`;
+        }
+        // Occasionally ask a spontaneous follow-up about a new word
+        if (brandNew.length > 0 && Math.random() > 0.5) {
+          reply += ` By the way, what is "${brandNew[0]}"?`;
+        }
+        saveBrain();
+        return {
+          text: reply,
+          meta: `Match: ${Math.round(bestScore * 100)}%` + (brandNew.length ? ` • Learned: ${brandNew.join(", ")}` : "")
+        };
+      }
+
+      // 8. Check if any keyword triggers a known fact or woven sentence
+      for (const kw of keywords) {
+        if (brain.facts[kw]) {
+          saveBrain();
+          return {
+            text: `Speaking of ${kw}—I know ${kw} ${brain.facts[kw].relation} ${brain.facts[kw].value}.`,
+            meta: "Topic association"
+          };
+        }
+      }
+
+      // 9. Dynamic curiosity prompt when unknown
+      saveBrain();
+      pendingTeach = { raw: clean, keywords };
+      const dynamicPrompt = buildDynamicPrompt(clean, brandNew, keywords);
+      setTeachMode(true, "Type how I should reply (or 'skip')...");
+
+      return {
+        text: dynamicPrompt,
+        meta: "Learning mode",
+        isTeaching: true
+      };
+    }
+
+    // =========================================================================
+    // 4. UI & BOOT
+    // =========================================================================
+    function addMessage(sender, text, meta = "", isTeaching = false) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}` + (isTeaching ? " teaching" : "");
+      div.textContent = text;
+
+      if (meta) {
+        const span = document.createElement("span");
+        span.className = "meta";
+        span.textContent = meta;
+        div.appendChild(span);
+      }
+
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = inputEl.value;
+      if (!val.trim()) return;
+
+      addMessage("user", val);
+      inputEl.value = "";
+
+      const res = processInput(val);
+      setTimeout(() => {
+        addMessage("ai", res.text, res.meta, res.isTeaching);
+      }, 220);
+    });
+
+    function openBrainModal() {
+      document.getElementById("brainDump").textContent = JSON.stringify(brain, null, 2);
+      document.getElementById("brainModal").style.display = "flex";
+    }
+
+    function closeBrainModal() {
+      document.getElementById("brainModal").style.display = "none";
+    }
+
+    updateStats();
+    const startLines = brain.userName
+      ? [`Hey ${brain.userName}! I remember ${brain.vocab.length} words now. What's new?`, `Welcome back ${brain.userName}. Ready to learn more!`]
+      : ["Hey! I only know basic English right now. Talk to me so I can learn how you speak.", "Hi! My brain is pretty empty—teach me words, facts, or just chat with me."];
+    addMessage("ai", pick(startLines), "Ready");
   </script>
 </body>
 </html>
