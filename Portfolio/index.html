@@ -3,705 +3,667 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebXR Natural Disaster Survival - Realistic Island</title>
+  <title>Luke Timmins | Project Timeline & Portfolio</title>
   <style>
-    body { margin: 0; overflow: hidden; background: #090d16; font-family: 'Segoe UI', system-ui, sans-serif; user-select: none; }
-    #hud {
-      position: fixed; top: 16px; left: 16px; z-index: 10;
-      background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px;
-      padding: 14px 18px; color: #f8fafc; min-width: 270px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    :root {
+      --bg-dark: #070b14;
+      --glass-bg: rgba(15, 23, 42, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.08);
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
-    #hud h1 { margin: 0 0 6px; font-size: 15px; letter-spacing: 0.6px; color: #38bdf8; }
-    #disaster-banner { font-size: 18px; font-weight: 800; margin: 4px 0; color: #fbbf24; }
-    .bar-bg { width: 100%; height: 10px; background: rgba(255,255,255,0.15); border-radius: 6px; overflow: hidden; margin: 8px 0; }
-    #hp-bar { width: 100%; height: 100%; background: linear-gradient(90deg, #22c55e, #4ade80); transition: width 0.15s; }
-    #stats-row { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; }
-    #controls-hint {
-      position: fixed; bottom: 16px; left: 16px; z-index: 10;
-      background: rgba(15, 23, 42, 0.72); color: #94a3b8;
-      padding: 8px 14px; border-radius: 8px; font-size: 12px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    #crosshair {
-      position: fixed; top: 50%; left: 50%; width: 6px; height: 6px;
-      background: rgba(255,255,255,0.75); border-radius: 50%;
-      transform: translate(-50%, -50%); pointer-events: none; z-index: 5;
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Ambient Liquid Glass Background Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: radial-gradient(circle at 15% 15%, #0f172a 0%, #050811 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      animation: float 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: #0284c7;
+      top: -80px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #4f46e5;
+      bottom: 5%;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: #0d9488;
+      top: 45%;
+      left: 35%;
+      opacity: 0.25;
+      animation-delay: -9s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 45px) scale(1.08); }
+    }
+
+    /* Header Section */
+    header {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 64px 24px 36px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      font-size: 13px;
+      color: var(--accent-cyan);
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    header h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+
+    .filter-hint {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* Timeline Container */
+    .timeline-container {
+      position: relative;
+      max-width: 920px;
+      margin: 20px auto 90px;
+      padding: 0 24px;
+    }
+
+    /* Vertical Glowing Spine */
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        180deg,
+        rgba(56, 189, 248, 0.9) 0%,
+        rgba(129, 140, 248, 0.6) 50%,
+        rgba(56, 189, 248, 0.1) 100%
+      );
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 16px 40px;
+      cursor: pointer;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      text-align: left;
+    }
+
+    /* Timeline Node Dot */
+    .timeline-node {
+      position: absolute;
+      top: 34px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid var(--accent-cyan);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
+      z-index: 2;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-node {
+      right: -9px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-node {
+      left: -9px;
+    }
+
+    .timeline-item:hover .timeline-node {
+      transform: scale(1.3);
+      background: var(--accent-cyan);
+    }
+
+    /* Liquid Glass Project Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--glass-highlight);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      text-align: left;
+    }
+
+    .timeline-item:hover .glass-card {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 20px 45px rgba(2, 132, 199, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+    }
+
+    .featured-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .glass-card h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .glass-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #cbd5e1;
+    }
+
+    .click-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    /* Update Drawer / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.active .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .modal-date {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      padding-right: 36px;
+    }
+
+    .modal-desc {
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+    }
+
+    .updates-heading {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 8px;
+    }
+
+    .update-log {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .update-entry {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 16px;
+    }
+
+    .update-entry-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #7dd3fc;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .update-entry p {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Mobile Responsive Timeline */
+    @media (max-width: 768px) {
+      .timeline-container::before {
+        left: 24px;
+      }
+
+      .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 54px;
+        padding-right: 0;
+        text-align: left !important;
+      }
+
+      .timeline-node {
+        left: 15px !important;
+        right: auto !important;
+      }
     }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/",
-        "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
-      }
-    }
-  </script>
 </head>
 <body>
-  <div id="hud">
-    <h1>🏝️ DISASTER ISLAND // REALISTIC MAP</h1>
-    <div id="disaster-banner">INTERMISSION (8s)</div>
-    <div class="bar-bg"><div id="hp-bar"></div></div>
-    <div id="stats-row">
-      <span id="hp-text">HP: 100%</span>
-      <span id="wins-text">Survivals: 0</span>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header>
+    <div class="badge">
+      <span class="pulse-dot"></span>
+      <span>1lukedev • Build Log &amp; Portfolio</span>
+    </div>
+    <h1>Project Timeline</h1>
+    <p>A chronological archive of web builds, mixed-reality experiments, live multiplayer tools, and creative tech projects.</p>
+    <div class="filter-hint">Click any project card below to inspect its update log &amp; technical milestones</div>
+  </header>
+
+  <main class="timeline-container" id="timeline"></main>
+
+  <!-- Update Log Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button class="close-btn" id="close-modal" aria-label="Close modal">&times;</button>
+      <div class="modal-date" id="modal-date"></div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="updates-heading">Project Updates &amp; Changelog</div>
+      <div class="update-log" id="modal-updates"></div>
+      <div class="modal-actions" id="modal-actions"></div>
     </div>
   </div>
-  <div id="crosshair"></div>
-  <div id="controls-hint">Click screen to lock mouse • WASD Move • Space Jump/Swim • Bottom-right for VR</div>
 
-  <script type="module">
-    import * as THREE from 'three';
-    import { VRButton } from 'three/addons/webxr/VRButton.js';
-    import * as CANNON from 'cannon-es';
-
-    // --- 1. PROCEDURAL PBR TEXTURES ---
-    function createTexture(baseHex, speckleHex, pattern = 'noise', repeat = 1) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 256; canvas.height = 256;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = baseHex;
-      ctx.fillRect(0, 0, 256, 256);
-
-      for (let i = 0; i < 2200; i++) {
-        ctx.fillStyle = speckleHex;
-        ctx.globalAlpha = Math.random() * 0.18;
-        ctx.fillRect(Math.random() * 256, Math.random() * 256, 3, 3);
+  <script>
+    const projects = [
+      {
+        id: 'rickrolling',
+        date: 'October 2026 • Flagship Web Build',
+        featured: true,
+        title: 'rickrolling.co.uk — Interactive Multi-Page Hub',
+        summary: 'Custom UK domain engineered with Fasthosts DNS, GitHub Pages HTTPS deployment, and a responsive multi-page interactive layout.',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages', 'Fasthosts DNS'],
+        liveUrl: 'https://rickrolling.co.uk',
+        repoUrl: 'https://github.com/1lukedev/Rickroll',
+        updates: [
+          {
+            version: 'v1.3 — Portfolio Subdirectory',
+            date: 'December 2026',
+            notes: 'Added the /Portfolio interactive timeline route directly inside the main repository for unified project tracking.'
+          },
+          {
+            version: 'v1.2 — Multi-Page Interactive Layout',
+            date: 'October 2026',
+            notes: 'Built custom interactive prank triggers, audio playback handling, and responsive mobile-first layouts.'
+          },
+          {
+            version: 'v1.0 — Custom Domain & SSL Setup',
+            date: 'October 2026',
+            notes: 'Configured A-records and CNAME routing via Fasthosts DNS to point rickrolling.co.uk securely to GitHub Pages with enforced HTTPS.'
+          }
+        ]
+      },
+      {
+        id: 'godot-mr',
+        date: 'December 2026 • XR & Game Dev',
+        featured: false,
+        title: 'Quest 3S OpenXR Passthrough Playground',
+        summary: 'Standalone mixed-reality physics sandbox built in Godot 4 featuring real-time room passthrough and interactive rigid-body physics.',
+        tags: ['Godot 4', 'OpenXR', 'Meta Quest 3S', 'GDScript'],
+        updates: [
+          {
+            version: 'v0.4 — Passthrough & Physics Stability',
+            date: 'December 2026',
+            notes: 'Resolved environment blend modes so real-world passthrough renders cleanly behind dynamic 3D physics objects on Quest 3S.'
+          },
+          {
+            version: 'v0.1 — Initial APK Deployment',
+            date: 'December 2026',
+            notes: 'Configured Android export templates, OpenXR action maps, and ADB sideloading pipeline.'
+          }
+        ]
+      },
+      {
+        id: 'imedia-quiz',
+        date: 'October 2026 • Full-Stack Web App',
+        featured: false,
+        title: 'OCR Creative iMedia (R093) Live Multiplayer Quiz',
+        summary: 'Single-file real-time Kahoot-style revision platform powered by Firebase Firestore for instant classroom multiplayer lobbies.',
+        tags: ['Firebase Firestore', 'Vanilla JS', 'Glassmorphism', 'Single-File App'],
+        updates: [
+          {
+            version: 'v1.1 — Live Leaderboard & Host Controls',
+            date: 'October 2026',
+            notes: 'Added real-time score syncing, question timers, and instant state transitions across all connected player clients.'
+          },
+          {
+            version: 'v1.0 — Firestore Room Sync',
+            date: 'October 2026',
+            notes: 'Engineered zero-build single-file architecture using Firebase SDK modules for instant deployment.'
+          }
+        ]
+      },
+      {
+        id: 'carlton-fish-bar',
+        date: 'February 2026 • Client Web & Loyalty System',
+        featured: false,
+        title: 'The Carlton Fish Bar — Website & Digital Loyalty',
+        summary: 'Local business website and counter-scanned digital loyalty card system built for a real-world fish & chip shop.',
+        tags: ['Wix Velo', 'Digital Loyalty', 'UX Design', 'QR Integration'],
+        updates: [
+          {
+            version: 'v1.2 — Counter QR Stamp Flow',
+            date: 'February 2026',
+            notes: 'Streamlined mobile customer stamp collection with quick counter verification.'
+          },
+          {
+            version: 'v1.0 — Menu & Storefront Launch',
+            date: 'February 2026',
+            notes: 'Designed responsive menu layouts, opening hours, and local SEO structure.'
+          }
+        ]
+      },
+      {
+        id: 'helpr',
+        date: 'August 2025 • SaaS & Community Tool',
+        featured: false,
+        title: 'Help.R — Support Ticket Dashboard',
+        summary: 'Multi-tier support ticket web app featuring Owner, Server Owner, and Admin panels wrapped in a liquid-glass landing page.',
+        tags: ['Firebase', 'HTML/CSS/JS', 'Role-Based Auth', 'Liquid Glass UI'],
+        updates: [
+          {
+            version: 'v1.1 — Role-Based Admin Panels',
+            date: 'August 2025',
+            notes: 'Separated permissions for Server Owners and Admins to manage live support queues cleanly.'
+          },
+          {
+            version: 'v1.0 — Glassmorphism Landing & Ticket Core',
+            date: 'August 2025',
+            notes: 'Launched real-time ticket creation and status tracking backed by Firebase.'
+          }
+        ]
       }
-
-      if (pattern === 'planks') {
-        ctx.globalAlpha = 0.35;
-        ctx.fillStyle = '#451a03';
-        for (let y = 0; y < 256; y += 32) ctx.fillRect(0, y, 256, 3);
-      } else if (pattern === 'concrete') {
-        ctx.globalAlpha = 0.22;
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(2, 2, 252, 252);
-        ctx.beginPath();
-        ctx.moveTo(0, 128); ctx.lineTo(256, 128);
-        ctx.moveTo(128, 0); ctx.lineTo(128, 256);
-        ctx.stroke();
-      } else if (pattern === 'helipad') {
-        ctx.globalAlpha = 0.9;
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 14;
-        ctx.beginPath(); ctx.arc(128, 128, 92, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = '#facc15';
-        ctx.font = 'bold 110px sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('H', 128, 134);
-      }
-
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(repeat, repeat);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
-    }
-
-    const texGrass = createTexture('#15803d', '#052e16', 'noise', 16);
-    const texSand = createTexture('#eab308', '#854d0e', 'noise', 18);
-    const texRock = createTexture('#64748b', '#1e293b', 'noise', 2);
-    const texConcrete = createTexture('#cbd5e1', '#475569', 'concrete', 1);
-    const texSteel = createTexture('#334155', '#0f172a', 'noise', 1);
-    const texWood = createTexture('#b45309', '#451a03', 'planks', 2);
-    const texHelipad = createTexture('#334155', '#1e293b', 'helipad', 1);
-    const texBark = createTexture('#5c3a21', '#29170a', 'planks', 1);
-    const texFoliage = createTexture('#166534', '#052e16', 'noise', 1);
-
-    // --- 2. WEB AUDIO SOUND EFFECTS ---
-    let audioCtx = null;
-    function initAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    window.addEventListener('pointerdown', initAudio, { once: true });
-    window.addEventListener('keydown', initAudio, { once: true });
-
-    function playExplosionSound() {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(105, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(20, audioCtx.currentTime + 0.55);
-      gain.gain.setValueAtTime(0.32, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.6);
-    }
-
-    function playWinSound() {
-      if (!audioCtx) return;
-      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.1);
-        gain.gain.setValueAtTime(0.14, audioCtx.currentTime + idx * 0.1);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.1 + 0.4);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime + idx * 0.1);
-        osc.stop(audioCtx.currentTime + idx * 0.1 + 0.4);
-      });
-    }
-
-    // --- 3. THREE.JS SCENE & REALISTIC LIGHTING ---
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#38bdf8');
-    scene.fog = new THREE.FogExp2('#93c5fd', 0.0075);
-
-    const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 450);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    renderer.xr.enabled = true;
-    document.body.appendChild(renderer.domElement);
-    document.body.appendChild(VRButton.createButton(renderer));
-
-    const playerRig = new THREE.Group();
-    playerRig.add(camera);
-    scene.add(playerRig);
-
-    const hemiLight = new THREE.HemisphereLight('#e0f2fe', '#1e293b', 0.8);
-    scene.add(hemiLight);
-
-    const sunLight = new THREE.DirectionalLight('#fffbeb', 1.9);
-    sunLight.position.set(35, 55, 28);
-    sunLight.castShadow = true;
-    sunLight.shadow.mapSize.set(2048, 2048);
-    sunLight.shadow.camera.near = 5;
-    sunLight.shadow.camera.far = 160;
-    const d = 42;
-    sunLight.shadow.camera.left = -d;
-    sunLight.shadow.camera.right = d;
-    sunLight.shadow.camera.top = d;
-    sunLight.shadow.camera.bottom = -d;
-    sunLight.shadow.bias = -0.0005;
-    scene.add(sunLight);
-
-    // --- 4. CANNON-ES PHYSICS ENGINE ---
-    const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -18.5, 0) });
-    world.broadphase = new CANNON.SAPBroadphase(world);
-    world.allowSleep = true;
-
-    const worldMat = new CANNON.Material('world');
-    const playerMat = new CANNON.Material('player');
-    world.addContactMaterial(new CANNON.ContactMaterial(worldMat, worldMat, { friction: 0.7, restitution: 0.12 }));
-    world.addContactMaterial(new CANNON.ContactMaterial(playerMat, worldMat, { friction: 0.08, restitution: 0.0 }));
-
-    // Helper for static terrain / environmental colliders
-    function addStaticBox(x, y, z, w, h, d, material, rotX = 0, rotY = 0, rotZ = 0) {
-      const body = new CANNON.Body({ mass: 0, material: worldMat });
-      body.addShape(new CANNON.Box(new CANNON.Vec3(w / 2, h / 2, d / 2)));
-      body.position.set(x, y, z);
-      body.quaternion.setFromEuler(rotX, rotY, rotZ);
-      world.addBody(body);
-
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
-      mesh.position.copy(body.position);
-      mesh.quaternion.copy(body.quaternion);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      scene.add(mesh);
-      return { body, mesh };
-    }
-
-    function addStaticCylinder(x, y, z, rTop, rBot, h, segments, material) {
-      const body = new CANNON.Body({ mass: 0, material: worldMat });
-      body.addShape(new CANNON.Cylinder(rTop, rBot, h, segments));
-      body.position.set(x, y, z);
-      world.addBody(body);
-
-      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, segments * 2), material);
-      mesh.position.copy(body.position);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      scene.add(mesh);
-      return { body, mesh };
-    }
-
-    // --- 5. BUILD REALISTIC MULTI-ZONE ISLAND TERRAIN ---
-    const matGrass = new THREE.MeshStandardMaterial({ map: texGrass, roughness: 0.88 });
-    const matSand = new THREE.MeshStandardMaterial({ map: texSand, roughness: 0.92 });
-    const matRock = new THREE.MeshStandardMaterial({ map: texRock, roughness: 0.85 });
-    const matWood = new THREE.MeshStandardMaterial({ map: texWood, roughness: 0.75 });
-    const matBark = new THREE.MeshStandardMaterial({ map: texBark, roughness: 0.9 });
-    const matFoliage = new THREE.MeshStandardMaterial({ map: texFoliage, roughness: 0.82 });
-
-    // Main Island Plateau & Sandy Shore
-    addStaticCylinder(0, -0.75, 0, 28, 30, 1.5, 24, matGrass);
-    addStaticCylinder(0, -1.05, 0, 32.5, 35, 1.2, 24, matSand);
-
-    // North-West Rocky Hill & Walkable Ramp Slope (High Ground Cover!)
-    addStaticBox(-14, 1.1, -14, 12, 2.4, 12, matGrass);
-    addStaticBox(-14, 0.3, -6.5, 7, 1.2, 5.5, matGrass, 0.36, 0, 0); // Walkable grass hill ramp
-    addStaticBox(-17, 2.8, -17, 6.5, 3.2, 6.5, matRock); // Rocky peak
-
-    // South-East Wooden Harbor Pier & Walkable Ramp
-    addStaticBox(0, -0.25, 31.5, 4.4, 0.35, 11, matWood);
-    addStaticBox(0, -0.1, 25.5, 4.4, 0.35, 3.2, matWood, -0.18, 0, 0); // Pier step ramp
-    // Pier Support Pilings
-    [[-1.9, 28], [1.9, 28], [-1.9, 32], [1.9, 32], [-1.9, 36], [1.9, 36]].forEach(([px, pz]) => {
-      addStaticCylinder(px, -1.4, pz, 0.25, 0.25, 2.6, 8, matBark);
-    });
-
-    // Solid Trees & Boulders with Exact Colliders
-    const treeLocations = [
-      [-19, 0, 6], [-22, 0, -3], [-10, 2.3, -15], [16, 0, -16],
-      [21, 0, -6], [19, 0, 9], [-13, 0, 18], [12, 0, 19]
     ];
-    treeLocations.forEach(([tx, ty, tz]) => {
-      // Trunk collider
-      addStaticCylinder(tx, ty + 1.8, tz, 0.42, 0.55, 3.6, 8, matBark);
-      // Multi-tier Pine Foliage (visual + top collision)
-      const leaves1 = new THREE.Mesh(new THREE.ConeGeometry(2.6, 3.4, 10), matFoliage);
-      leaves1.position.set(tx, ty + 4.4, tz);
-      leaves1.castShadow = true;
-      scene.add(leaves1);
 
-      const leaves2 = new THREE.Mesh(new THREE.ConeGeometry(1.9, 2.8, 10), matFoliage);
-      leaves2.position.set(tx, ty + 6.1, tz);
-      leaves2.castShadow = true;
-      scene.add(leaves2);
+    const timelineEl = document.getElementById('timeline');
+    const backdropEl = document.getElementById('modal-backdrop');
+    const closeBtn = document.getElementById('close-modal');
+
+    // Render Timeline Cards
+    projects.forEach((proj) => {
+      const item = document.createElement('article');
+      item.className = 'timeline-item';
+      item.innerHTML = `
+        <div class="timeline-node"></div>
+        <div class="glass-card">
+          <div class="card-top">
+            <span class="card-date">${proj.date}</span>
+            ${proj.featured ? '<span class="featured-tag">★ Starting Project</span>' : ''}
+          </div>
+          <h2>${proj.title}</h2>
+          <p>${proj.summary}</p>
+          <div class="tags">
+            ${proj.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+          <span class="click-prompt">View updates (${proj.updates.length}) &rarr;</span>
+        </div>
+      `;
+      item.addEventListener('click', () => openProjectModal(proj));
+      timelineEl.appendChild(item);
     });
 
-    // Environmental Boulders (Solid Cover)
-    const boulderCoords = [
-      [-9, 0.7, 11, 2.4, 1.6, 2.1],
-      [11, 0.8, -11, 2.8, 1.9, 2.5],
-      [15, 0.6, 4, 2.1, 1.4, 1.9],
-      [-21, 0.9, -11, 3.0, 2.2, 2.8]
-    ];
-    boulderCoords.forEach(([bx, by, bz, bw, bh, bd]) => {
-      addStaticBox(bx, by, bz, bw, bh, bd, matRock, 0.1, 0.5, -0.08);
-    });
+    function openProjectModal(proj) {
+      document.getElementById('modal-date').textContent = proj.date;
+      document.getElementById('modal-title').textContent = proj.title;
+      document.getElementById('modal-desc').textContent = proj.summary;
 
-    // Ocean & Rising Tsunami Water
-    const oceanMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(600, 600),
-      new THREE.MeshStandardMaterial({ color: '#0369a1', roughness: 0.18, metalness: 0.4 })
-    );
-    oceanMesh.rotation.x = -Math.PI / 2;
-    oceanMesh.position.y = -1.25;
-    scene.add(oceanMesh);
+      const updatesContainer = document.getElementById('modal-updates');
+      updatesContainer.innerHTML = proj.updates.map(u => `
+        <div class="update-entry">
+          <div class="update-entry-header">
+            <span>${u.version}</span>
+            <span>${u.date}</span>
+          </div>
+          <p>${u.notes}</p>
+        </div>
+      `).join('');
 
-    const floodMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(200, 200, 1, 32),
-      new THREE.MeshStandardMaterial({ color: '#0ea5e9', transparent: true, opacity: 0.74, roughness: 0.12, metalness: 0.45 })
-    );
-    floodMesh.position.y = -2.8;
-    scene.add(floodMesh);
-
-    // Tornado Visual
-    const tornadoGroup = new THREE.Group();
-    const funnel = new THREE.Mesh(
-      new THREE.ConeGeometry(7.5, 20, 28, 1, true),
-      new THREE.MeshStandardMaterial({ color: '#475569', transparent: true, opacity: 0.76, side: THREE.DoubleSide })
-    );
-    funnel.rotation.x = Math.PI; funnel.position.y = 10;
-    tornadoGroup.add(funnel);
-    tornadoGroup.visible = false;
-    scene.add(tornadoGroup);
-
-    // --- 6. PLAYER RIGID BODY & KINETIC IMPACT DAMAGE ---
-    const playerRadius = 0.55;
-    const playerBody = new CANNON.Body({
-      mass: 68,
-      material: playerMat,
-      fixedRotation: true,
-      linearDamping: 0.22
-    });
-    playerBody.addShape(new CANNON.Sphere(playerRadius));
-    playerBody.position.set(0, 1.5, 19);
-    world.addBody(playerBody);
-
-    let canJump = false;
-    playerBody.addEventListener('collide', (e) => {
-      const contactNormal = new CANNON.Vec3();
-      const otherBody = e.contact.bi.id === playerBody.id ? e.contact.bj : e.contact.bi;
-      if (e.contact.bi.id === playerBody.id) e.contact.ni.negate(contactNormal);
-      else contactNormal.copy(e.contact.ni);
-
-      if (contactNormal.y > 0.45) canJump = true;
-
-      // Realistic Kinetic Impact Damage if fast-moving debris hits the player!
-      if (otherBody.mass > 0) {
-        const relVel = otherBody.velocity.vsub(playerBody.velocity).length();
-        if (relVel > 8.5) {
-          damagePlayer((relVel - 7.5) * 3.2);
-        }
+      const actionsContainer = document.getElementById('modal-actions');
+      actionsContainer.innerHTML = '';
+      if (proj.liveUrl) {
+        actionsContainer.innerHTML += `<a href="${proj.liveUrl}" target="_blank" rel="noopener" class="btn-primary">Visit Live Site &nearr;</a>`;
       }
-    });
+      if (proj.repoUrl) {
+        actionsContainer.innerHTML += `<a href="${proj.repoUrl}" target="_blank" rel="noopener" class="btn-primary" style="background: rgba(255,255,255,0.08);">GitHub Repo &nearr;</a>`;
+      }
 
-    // Desktop Mouse Look & Keyboard
-    let yaw = 0, pitch = 0;
-    const keys = {};
+      backdropEl.classList.add('active');
+    }
+
+    function closeModal() {
+      backdropEl.classList.remove('active');
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    backdropEl.addEventListener('click', (e) => {
+      if (e.target === backdropEl) closeModal();
+    });
     window.addEventListener('keydown', (e) => {
-      keys[e.code] = true;
-      if (e.code === 'Space') {
-        const inWater = playerBody.position.y < Math.max(-0.8, floodMesh.position.y + 0.4);
-        if (canJump || inWater) {
-          playerBody.velocity.y = inWater ? 6.5 : 9.6;
-          canJump = false;
-        }
-      }
-    });
-    window.addEventListener('keyup', (e) => keys[e.code] = false);
-
-    renderer.domElement.addEventListener('click', () => {
-      if (!renderer.xr.isPresenting) renderer.domElement.requestPointerLock();
-    });
-    window.addEventListener('mousemove', (e) => {
-      if (document.pointerLockElement === renderer.domElement) {
-        yaw -= e.movementX * 0.0022;
-        pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch - e.movementY * 0.0022));
-      }
-    });
-
-    // --- 7. DESTRUCTIBLE ARCHITECTURAL RESEARCH STATION & PROPS ---
-    let dynamicBlocks = [];
-    let meteors = [];
-    let particles = [];
-
-    const matConcrete = new THREE.MeshStandardMaterial({ map: texConcrete, roughness: 0.72 });
-    const matSteel = new THREE.MeshStandardMaterial({ map: texSteel, roughness: 0.4, metalness: 0.65 });
-    const matHelipad = new THREE.MeshStandardMaterial({ map: texHelipad, roughness: 0.7 });
-    const matGlass = new THREE.MeshStandardMaterial({
-      color: '#bae6fd', transparent: true, opacity: 0.42, roughness: 0.1, metalness: 0.25
-    });
-
-    function spawnDynamicBlock(x, y, z, w, h, d, mass, material, rotX = 0) {
-      const shape = new CANNON.Box(new CANNON.Vec3(w / 2, h / 2, d / 2));
-      const body = new CANNON.Body({ mass, material: worldMat, sleepSpeedLimit: 0.25, sleepTimeLimit: 0.8 });
-      body.addShape(shape);
-      body.position.set(x, y, z);
-      if (rotX !== 0) body.quaternion.setFromAxisAngle(new CANNON.Vec3(1, 0, 0), rotX);
-      world.addBody(body);
-
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      scene.add(mesh);
-
-      dynamicBlocks.push({ body, mesh });
-    }
-
-    function rebuildMapStructures() {
-      dynamicBlocks.forEach(b => { world.removeBody(b.body); scene.remove(b.mesh); });
-      dynamicBlocks = [];
-
-      // 1. 3-Story Modern Glass & Steel Research Tower (Center Island)
-      for (let floor = 0; floor < 3; floor++) {
-        const y = floor * 3.6;
-
-        // Heavy Steel Corner Columns
-        [[-4.2, -4.2], [4.2, -4.2], [-4.2, 4.2], [4.2, 4.2]].forEach(([cx, cz]) => {
-          spawnDynamicBlock(cx, y + 1.6, cz, 0.75, 3.2, 0.75, 22, matSteel);
-        });
-
-        // Concrete Lower Wall + Tinted Glass Windows Upper Wall
-        spawnDynamicBlock(0, y + 0.6, -4.3, 7.6, 1.1, 0.45, 16, matConcrete);
-        spawnDynamicBlock(0, y + 2.15, -4.3, 7.6, 1.9, 0.22, 6, matGlass);
-
-        spawnDynamicBlock(-4.3, y + 0.6, 0, 0.45, 1.1, 7.6, 16, matConcrete);
-        spawnDynamicBlock(-4.3, y + 2.15, 0, 0.22, 1.9, 7.6, 6, matGlass);
-
-        spawnDynamicBlock(4.3, y + 0.6, 0, 0.45, 1.1, 7.6, 16, matConcrete);
-        spawnDynamicBlock(4.3, y + 2.15, 0, 0.22, 1.9, 7.6, 6, matGlass);
-
-        // Reinforced Floor Slab
-        spawnDynamicBlock(0, y + 3.38, 0, 9.2, 0.36, 9.2, 30, matConcrete);
-
-        // Wide Wooden Stair Ramp with Safety Rail
-        const rx = floor % 2 === 0 ? -2.4 : 2.4;
-        const angle = floor % 2 === 0 ? -0.56 : 0.56;
-        spawnDynamicBlock(rx, y + 1.7, 0.9, 2.0, 0.25, 5.8, 18, matWood, angle);
-      }
-
-      // Helipad Roof & Safety Parapet
-      spawnDynamicBlock(0, 10.95, 0, 9.2, 0.36, 9.2, 30, matHelipad);
-      spawnDynamicBlock(0, 11.5, -4.4, 9.0, 0.75, 0.35, 10, matSteel);
-      spawnDynamicBlock(0, 11.5, 4.4, 9.0, 0.75, 0.35, 10, matSteel);
-
-      // 2. Harbor Wooden Crates (Interactive Physics Props on the Pier!)
-      const crates = [
-        [-1.1, 0.55, 31], [1.1, 0.55, 33], [-0.9, 0.55, 35], [-0.9, 1.55, 35],
-        [6.5, 0.55, 6], [7.6, 0.55, 6], [7.0, 1.55, 6]
-      ];
-      crates.forEach(([x, y, z]) => {
-        spawnDynamicBlock(x, y, z, 0.95, 0.95, 0.95, 8, matWood);
-      });
-    }
-
-    // --- 8. EXPLOSIONS, METEORS & DISASTERS ---
-    function createExplosion(pos, radius, force) {
-      playExplosionSound();
-      dynamicBlocks.forEach(({ body }) => {
-        body.wakeUp();
-        const diff = body.position.vsub(pos);
-        const dist = diff.length();
-        if (dist < radius && dist > 0.01) {
-          diff.normalize();
-          const strength = (1 - dist / radius) * force * body.mass;
-          body.applyImpulse(diff.scale(strength), body.position);
-        }
-      });
-
-      const pDiff = playerBody.position.vsub(pos);
-      const pDist = pDiff.length();
-      if (pDist < radius) {
-        damagePlayer((1 - pDist / radius) * 40);
-        pDiff.normalize();
-        playerBody.velocity.vadd(pDiff.scale(14), playerBody.velocity);
-      }
-
-      for (let i = 0; i < 20; i++) {
-        const spark = new THREE.Mesh(
-          new THREE.BoxGeometry(0.3, 0.3, 0.3),
-          new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? '#f97316' : '#fef08a' })
-        );
-        spark.position.set(pos.x, pos.y + 0.4, pos.z);
-        scene.add(spark);
-        particles.push({
-          mesh: spark,
-          vel: new THREE.Vector3((Math.random() - 0.5) * 18, Math.random() * 15 + 4, (Math.random() - 0.5) * 18),
-          life: 0.75
-        });
-      }
-    }
-
-    function spawnMeteor() {
-      const mMesh = new THREE.Mesh(
-        new THREE.DodecahedronGeometry(1.2, 1),
-        new THREE.MeshStandardMaterial({ color: '#ea580c', emissive: '#dc2626', emissiveIntensity: 1.5, roughness: 0.35 })
-      );
-      mMesh.castShadow = true;
-      const x = (Math.random() - 0.5) * 32;
-      const z = (Math.random() - 0.5) * 32;
-      mMesh.position.set(x, 38 + Math.random() * 12, z);
-      scene.add(mMesh);
-      meteors.push({ mesh: mMesh, velY: -(19 + Math.random() * 7) });
-    }
-
-    // --- 9. GAME LOOP & HUD ---
-    let health = 100;
-    let wins = 0;
-    let state = 'INTERMISSION';
-    let timer = 7;
-    let activeDisaster = null;
-    let tornadoAngle = 0;
-
-    const bannerEl = document.getElementById('disaster-banner');
-    const hpBarEl = document.getElementById('hp-bar');
-    const hpTextEl = document.getElementById('hp-text');
-    const winsTextEl = document.getElementById('wins-text');
-
-    const DISASTERS = [
-      { id: 'METEORS', name: '☄️ METEOR SHOWER', sky: '#431407', fog: '#7c2d12', duration: 25 },
-      { id: 'FLOOD', name: '🌊 TSUNAMI FLOOD', sky: '#0c4a6e', fog: '#0284c7', duration: 25 },
-      { id: 'EARTHQUAKE', name: '🌋 MEGA EARTHQUAKE', sky: '#27272a', fog: '#3f3f46', duration: 22 },
-      { id: 'TORNADO', name: '🌪️ F5 TORNADO', sky: '#1e293b', fog: '#334155', duration: 25 }
-    ];
-
-    function updateHUD(label) {
-      bannerEl.textContent = label;
-      hpBarEl.style.width = `${Math.max(0, health)}%`;
-      hpBarEl.style.background = health > 40 ? 'linear-gradient(90deg, #22c55e, #4ade80)' : '#ef4444';
-      hpTextEl.textContent = `HP: ${Math.ceil(health)}%`;
-      winsTextEl.textContent = `Survivals: ${wins}`;
-    }
-
-    function resetPlayer() {
-      health = 100;
-      playerBody.position.set(0, 1.5, 19);
-      playerBody.velocity.set(0, 0, 0);
-    }
-
-    function damagePlayer(amt) {
-      if (state !== 'DISASTER') return;
-      health = Math.max(0, health - amt);
-      if (health <= 0) {
-        state = 'INTERMISSION';
-        timer = 6;
-        resetPlayer();
-        updateHUD('💀 ELIMINATED! Next round soon...');
-      }
-    }
-
-    setInterval(() => {
-      timer--;
-      if (state === 'INTERMISSION') {
-        scene.background.set('#38bdf8');
-        scene.fog.color.set('#93c5fd');
-        floodMesh.position.y = -2.8;
-        tornadoGroup.visible = false;
-        if (timer <= 0) {
-          rebuildMapStructures();
-          activeDisaster = DISASTERS[Math.floor(Math.random() * DISASTERS.length)];
-          state = 'DISASTER';
-          timer = activeDisaster.duration;
-          scene.background.set(activeDisaster.sky);
-          scene.fog.color.set(activeDisaster.fog);
-          if (activeDisaster.id === 'TORNADO') tornadoGroup.visible = true;
-        } else {
-          updateHUD(`NEXT ROUND IN ${timer}s`);
-        }
-      } else if (state === 'DISASTER') {
-        updateHUD(`${activeDisaster.name} (${timer}s)`);
-        if (activeDisaster.id === 'METEORS') {
-          spawnMeteor();
-          if (Math.random() > 0.4) spawnMeteor();
-        }
-        if (timer <= 0) {
-          wins++;
-          playWinSound();
-          state = 'INTERMISSION';
-          timer = 7;
-          resetPlayer();
-          updateHUD('🏆 YOU SURVIVED!');
-        }
-      }
-    }, 1000);
-
-    const clock = new THREE.Clock();
-    rebuildMapStructures();
-
-    renderer.setAnimationLoop(() => {
-      const dt = Math.min(clock.getDelta(), 0.05);
-
-      if (!renderer.xr.isPresenting) {
-        camera.rotation.order = 'YXZ';
-        camera.rotation.y = yaw;
-        camera.rotation.x = pitch;
-      }
-
-      // WASD + VR Thumbstick Movement
-      const moveDir = new THREE.Vector3();
-      if (keys['KeyW'] || keys['ArrowUp']) moveDir.z -= 1;
-      if (keys['KeyS'] || keys['ArrowDown']) moveDir.z += 1;
-      if (keys['KeyA'] || keys['ArrowLeft']) moveDir.x -= 1;
-      if (keys['KeyD'] || keys['ArrowRight']) moveDir.x += 1;
-
-      if (renderer.xr.isPresenting) {
-        const session = renderer.xr.getSession();
-        if (session) {
-          for (const src of session.inputSources) {
-            if (src.gamepad && src.gamepad.axes.length >= 4) {
-              moveDir.x += src.gamepad.axes[2];
-              moveDir.z += src.gamepad.axes[3];
-              if (src.gamepad.buttons[0]?.pressed && canJump) {
-                playerBody.velocity.y = 9.6;
-                canJump = false;
-              }
-            }
-          }
-        }
-      }
-
-      if (moveDir.lengthSq() > 0) {
-        moveDir.normalize();
-        const heading = renderer.xr.isPresenting ? camera.rotation.y : yaw;
-        moveDir.applyAxisAngle(new THREE.Vector3(0, 1, 0), heading);
-        playerBody.velocity.x = moveDir.x * 8.8;
-        playerBody.velocity.z = moveDir.z * 8.8;
-      }
-
-      // Water Buoyancy & Swimming Physics (Ocean + Tsunami)
-      const waterLevel = Math.max(-1.1, floodMesh.position.y + 0.45);
-      if (playerBody.position.y < waterLevel) {
-        const submersion = Math.min(1, (waterLevel - playerBody.position.y) / 1.2);
-        playerBody.applyForce(new CANNON.Vec3(0, 68 * 24 * submersion, 0), playerBody.position);
-        playerBody.velocity.scale(0.92, playerBody.velocity);
-      }
-
-      world.step(1 / 60, dt, 3);
-
-      playerRig.position.set(playerBody.position.x, playerBody.position.y + 1.05, playerBody.position.z);
-      dynamicBlocks.forEach(({ body, mesh }) => {
-        mesh.position.copy(body.position);
-        mesh.quaternion.copy(body.quaternion);
-      });
-
-      // Active Disasters
-      if (state === 'DISASTER' && activeDisaster) {
-        if (activeDisaster.id === 'FLOOD') {
-          floodMesh.position.y += 0.44 * dt;
-          if (playerBody.position.y < floodMesh.position.y + 0.35) {
-            damagePlayer(24 * dt);
-          }
-        } else if (activeDisaster.id === 'EARTHQUAKE') {
-          dynamicBlocks.forEach(({ body }) => {
-            body.wakeUp();
-            body.applyForce(
-              new CANNON.Vec3((Math.random() - 0.5) * 460, (Math.random() - 0.3) * 200, (Math.random() - 0.5) * 460),
-              body.position
-            );
-          });
-        } else if (activeDisaster.id === 'TORNADO') {
-          tornadoAngle += 1.35 * dt;
-          const tx = Math.cos(tornadoAngle) * 9.5;
-          const tz = Math.sin(tornadoAngle) * 9.5;
-          tornadoGroup.position.set(tx, 0, tz);
-          tornadoGroup.rotation.y += 7 * dt;
-
-          const tCenter = new CANNON.Vec3(tx, 5, tz);
-          dynamicBlocks.forEach(({ body }) => {
-            const toTornado = tCenter.vsub(body.position);
-            const dist = toTornado.length();
-            if (dist < 10.5) {
-              body.wakeUp();
-              toTornado.normalize();
-              body.applyForce(new CANNON.Vec3(toTornado.x * 400 - toTornado.z * 280, 440, toTornado.z * 400 + toTornado.x * 280), body.position);
-            }
-          });
-        }
-      }
-
-      // Meteors
-      for (let i = meteors.length - 1; i >= 0; i--) {
-        const m = meteors[i];
-        m.mesh.position.y += m.velY * dt;
-        m.mesh.rotation.x += 4 * dt;
-        m.mesh.rotation.z += 3 * dt;
-
-        if (m.mesh.position.y <= 0.8) {
-          createExplosion(new CANNON.Vec3(m.mesh.position.x, m.mesh.position.y, m.mesh.position.z), 8.2, 24);
-          scene.remove(m.mesh);
-          meteors.splice(i, 1);
-        }
-      }
-
-      // Sparks
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.life -= dt;
-        p.vel.y -= 18 * dt;
-        p.mesh.position.addScaledVector(p.vel, dt);
-        p.mesh.scale.setScalar(Math.max(0.01, p.life));
-        if (p.life <= 0) {
-          scene.remove(p.mesh);
-          particles.splice(i, 1);
-        }
-      }
-
-      // Deep ocean out-of-bounds check
-      if (playerBody.position.y < -3.5) damagePlayer(100);
-
-      updateHUD(bannerEl.textContent);
-      renderer.render(scene, camera);
-    });
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      if (e.key === 'Escape') closeModal();
     });
   </script>
 </body>
